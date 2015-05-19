@@ -1,5 +1,3 @@
-# The Philosophy of XMigra
-
 XMigra follows the Unix tool philosophy of "Do One Thing and Do It Well," and
 aims to **generate smart scripts for changing a database's schema**.  This 
 gives rise to a list of things XMigra _does not_ do:
