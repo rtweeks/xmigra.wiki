@@ -111,13 +111,13 @@ little to no modification.<sup>[2](#changes_for_transactionality)</sup>
 ## No Molly-Coddling of Code in the Database
 
 All major RDBMSs existing today allow definition of some kinds of persistent
-data access procedures and/or computed or logical views in the database.  One
-pertinent and often overlooked aspect of managing schema migrations is that
-these artifacts _contain no significant amount of data_.  Thus, dropping and
-recreating these artifacts does not require any appreciable amount of time.
-In fact, frequently dropping and recreating these artifacts is a good way to
-ensure that additional permissions and dependencies are not accumulating
-on them without formal recognition.
+data access procedures and/or computed or logical views in the database (data
+access artifacts or DAAs).  One pertinent and often overlooked aspect of
+managing schema migrations is that these artifacts _contain no significant
+amount of data_.  Thus, dropping and recreating these artifacts does not
+require any appreciable amount of time.  In fact, frequently dropping and
+recreating DAAs is a good way to ensure that additional permissions and
+dependencies are not accumulating on them without formal recognition.
 
 XMigra thoroughly adopts this approach -- mostly out of a desire for
 simplicity.  In order to avoid the business of parsing any SQL, XMigra
@@ -127,6 +127,15 @@ where the one to be run would be decided by the previous existence of the
 artifact.  Requiring such a segmentation and abstraction of the SQL runs
 strongly against XMigra's philosophy of specifying schema changes in
 RDBMS-native SQL.
+
+An additional benefit of XMigra's upgrade script sequence (which first drops
+all previously created DAAs, then applies migrations, and finally creates all
+DAAs in the schema source) helps to guarantee that structural components of
+the database are not dependent on DAAs, since the DAAs don't exist at the time
+the migrations are run.  As XMigra imposes no constraints on the SQL
+constituting a migration, the non-existence of the DAAs (especially views and
+functions) is the only way to prevent reference to them by the structures
+created in the migration SQL.
 
 
 
