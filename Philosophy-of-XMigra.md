@@ -3,7 +3,7 @@ aims to **generate smart scripts for changing a database's schema**.  This
 gives rise to a list of things XMigra _does not_ do:
 
 * It does not read from the database.
-* It does not dynamically generate SQL for changing database structures.
+* It does not dynamically generate SQL for changing database structures<sup>[1](#declgen_sql)</sup>.
 * It does not directly execute SQL against the database.
 * It does not parse SQL.
 * It does not molly-coddle code in the database (user defined functions,
@@ -29,9 +29,9 @@ this approach:
 * The machine it runs on does not need any connection to the database on which
   the script will be run.
 * If you use the tool, you will not have to configure it's connection to the
-  database.<sup>[1](#modifying_no_config)</sup>
+  database.<sup>[2](#modifying_no_config)</sup>
 * The scripts generated are reviewable.  Wherever possible, XMigra uses the
-  SQL provided in the source files without change.<sup>[2](#changes_for_transactionality)</sup>
+  SQL provided in the source files without change.<sup>[3](#changes_for_transactionality)</sup>
 
 
 
@@ -54,6 +54,12 @@ The SQL generated dynamically by XMigra only:
 These statements either query data or store data in the `xmigra` schema --
 but do not make structural changes to the database.  Thus, **all structural
 changes are stored in version control** (either of your project or of XMigra).
+
+XMigra does sport a "declarative support system" (`structure/declarative`) for
+tracking the current structure of (and, for opted-in tables, suggesting
+change-effecting SQL for) database objects managed by migrations.  While XMigra
+does dynamically generate SQL when making a suggestion for effecting a delta in
+one of these files, that SQL _requires_ manual acceptance.
 
 
 
@@ -104,7 +110,7 @@ Also, since XMigra does not understand the structure of the SQL you provide
 in source files, there is no way XMigra can make opaque changes to what is
 injected into the upgrade script for execution on the server.  XMigra treats
 the source-provided SQL as opaque text to be passed on to the RDBMS with
-little to no modification.<sup>[2](#changes_for_transactionality)</sup>
+little to no modification.<sup>[3](#changes_for_transactionality)</sup>
 
 
 
@@ -161,7 +167,7 @@ the database, and XMigra has no desire to reinvent that wheel.
 
 Also, when most of the changes are in straight SQL, copying from the source
 file to your ad-hoc-database-client-of-choice or vice-versa is
-trivial.<sup>[3](#filename_metavar_in_access_artifacts)</sup>
+trivial.<sup>[4](#filename_metavar_in_access_artifacts)</sup>
 
 
 
@@ -192,7 +198,16 @@ with the Unix tools philosophy.
 -----
 
 <span style="font-size: smaller">
-<a name="modifying_no_config">1</a>: If you are just modifying the sources
+<a name="declgen_sql">1</a>: XMigra contains a facility for generating
+basic SQL from deltas on a file describing the structure of a database
+table.  The generated code is always placed in a file that includes a
+warning about "suggested command sequence" which will prevent generation
+of an upgrade script, requiring manual modification even to test the
+resulting SQL.
+</span>
+
+<span style="font-size: smaller">
+<a name="modifying_no_config">2</a>: If you are just modifying the sources
 (e.g. adding new migrations, defining views, etc.), you will not need to
 configure _anything_ about the server; the server type and any any RDBMS
 specific settings will already be established, even if you have never before
@@ -200,13 +215,13 @@ run the tool from the machine you are working on.
 </span>
 
 <span style="font-size: smaller">
-<a name="changes_for_transactionality">2</a>: Some systems, such as Microsoft
+<a name="changes_for_transactionality">3</a>: Some systems, such as Microsoft
 SQL Server, require the SQL from the source files be rendered as string
 literals in order to achieve the transactionality XMigra aims to provide.
 </span>
 
 <span style="font-size: smaller">
-<a name="filename_metavar_in_access_artifacts">3</a>: XMigra breaks this
+<a name="filename_metavar_in_access_artifacts">4</a>: XMigra breaks this
 priority mildy by supporting a _filename metavariable_ in stored procedure,
 user defined function, and view definitions.  This is _supported_, and not
 _required_, to simplify renaming of these constructs.  XMigra also provides a
