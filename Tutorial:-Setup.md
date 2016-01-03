@@ -62,4 +62,4 @@ script comment: "-- XMigra Tutorial Upgrade Script\n"
 
 ## Ready to Roll
 
-At this point, the XMigra schema is ready to collect migrations, capture index, user-defined function and/or view definitions (and/or stored procedure definitions if you chose _Microsoft SQL Server_ above -- PostgreSQL doesn't support those).  Continue on to [[Create a Table|Tutorial: Create a Table]].
+At this point, the XMigra schema is ready to collect migrations, capture index, user-defined function and/or view definitions (and/or stored procedure definitions if you chose _Microsoft SQL Server_ above -- PostgreSQL doesn't support those).  Continue on to [[Create a Table|Tutorial: Create a Table]] or return to the [[Table of Contents|Tutorial]].
