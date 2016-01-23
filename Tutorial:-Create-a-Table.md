@@ -70,7 +70,7 @@ changes:
 
 ### What's "starting from"?
 
-Each migration records the previous migration in the migration chain, guaranteeing a fully ordered migration chain.  Since the first migration in the chain has no previous migration, XMigra uses a special value -- "empty database" -- to indicate 
+Each migration records the previous migration in the migration chain, guaranteeing a fully ordered migration chain.  Since the first migration in the chain has no previous migration, XMigra uses a special value -- "empty database" -- to indicate this condition.
 
 ## The structure/head.yaml File
 
@@ -81,7 +81,7 @@ Although XMigra did not open this file in the editor, it did generate it with th
 latest change: 2016-01-03 create_contacts_table
 ```
 
-This indicates that our migration is the most recent migration included in the migration chain.  Use of `xmigra new` (or `xmigra new --migration` keeps this file pointed at the most recent migration.  Of course, if this is modified in separate branches, a conflict will occur when the changes are merged together -- but this is a feature and not a bug [[XMigra provides assistance for that|Tutorial: Changes in the "structure" Directory (Branched)]].
+This indicates that our migration is the most recent migration included in the migration chain.  Use of `xmigra new` (or `xmigra new --migration` keeps this file pointed at the most recent migration.  Of course, if this is modified in separate branches, a conflict will occur when the changes are merged together -- but this is a feature and not a bug, and XMigra provides [[assistance for resolving the condition|Tutorial: Changes in the "structure" Directory (Branched)]].
 
 ## Generating the Upgrade Script
 
@@ -610,7 +610,7 @@ COMMIT;
 
 The first part of the output is the [[script prefix given during setup|Tutorial: Setup]].  Following that is a warning comment because we generated the upgrade script in _development_ mode (the default) instead of [[production mode|Tutorial: Production Upgrades (the Master Branch or Production Pattern)]].  Next comes a lot of set up, including the `f_raise`, `f_alert`, and `f_resolvename` functions used by some XMigra internals (PostgreSQL only) and the XMigra schema (`xmigra`) and tracking tables (`xmigra.applied`, `xmigra.previous_states`, `xmigra.access_objects`, `xmigra.indexes`, and `xmigra.branch_upgrade`) and the `xmigra.last_applied_migrations` view.
 
-Finally, we get to the SQL provided in our migration starting with `CREATE OR REPLACE FUNCTION xmigra_cd481ca3682de1496c62c7e0c508f718()` -- an upgrade-function
+Finally, we get to the SQL provided in our migration starting with `CREATE OR REPLACE FUNCTION xmigra_cd481ca3682de1496c62c7e0c508f718()` -- a function used solely for this upgrade operation.  Why does XMigra write the upgrade in a function?  This technique is used for a PostgreSQL database because pgSQL does not have the conditional execution constructs needed to execute the migration _only if it has not yet been applied_.  This conditional execution is what gives XMigra upgrade scripts the property of idempotency -- the database will be in the same state if you run the script once or a hundred times.
 
 ## Moving On
 
