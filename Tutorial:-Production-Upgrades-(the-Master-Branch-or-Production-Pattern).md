@@ -20,7 +20,7 @@ Creating our first table was relatively easy -- just adding the SQL and a couple
 -- RUNNING THIS SCRIPT ON A PRODUCTION DATABASE WILL FAIL.
 ```
 
-I guess we could delete the warning, but maybe there's a better way: the `--production` flag to `xmigra upgrade`.  When asked for a production script, XMigra leans fairly heavily on the version control system, so there are some significant differences depending on whether you use (as of this writing) Git or Subversion.  If you want the story for Subversion you can [skip the section on Git](#The-Subversion-Version).
+I guess we could delete the warning, but maybe there's a better way: the `--production` flag to `xmigra upgrade`.  When asked for a production script, XMigra leans fairly heavily on the version control system, so there are some significant differences depending on whether you use (as of this writing) Git or Subversion.  If you want the story for Subversion you can [skip the section on Git](#the-subversion-version).
 
 
 ## The Git Version
@@ -172,7 +172,7 @@ COMMIT;
 
 Success!!!  The script even contains a comment at the beginning with the branch reference and commit hash -- a great way to reference the point in the project history from which this script was generated.
 
-Now, if you're not interested in how this works for Subversion, you can [skip to the end](#Moving-On).
+Now, if you're not interested in how this works for Subversion, you can [skip to the end](#moving-on).
 
 ## The Subversion Version
 
