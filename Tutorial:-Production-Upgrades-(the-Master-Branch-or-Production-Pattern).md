@@ -216,7 +216,7 @@ $ svnversion
 2:3
 ```
 
-Once again, XMigra is watching out for us, since (in a more complicated project) having files at different revisions could result in a production script that doesn't correspond to a specific revision on a specific branch.  In this case, it's being a bit a of mother hen and worrying over nothing, though.  Simple enough to fix:
+Once again, XMigra is watching out for us, since (in a more complicated project) having files at different revisions could result in a production script that doesn't correspond to a specific revision on a specific branch.  In this case, it's being a bit of a mother hen and worrying over nothing, though.  Simple enough to fix:
 
 ```console
 $ svn update
