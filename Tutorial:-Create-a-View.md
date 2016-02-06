@@ -43,7 +43,39 @@ Save this file, and you are ready to generate a new upgrade script that includes
 
 ...which references another view, which puts the data in a box and mails it...
 
-XMigra has a dependency declaration system for views (and user-defined functions) that will resolve the correct order of definition.  Each source file that needs to declare one or more dependencies should include a top-level `referencing` key mapping to a sequence of names of the pre-requisite artifacts.  Please be careful about the case of the entries and any YAML special characters -- the casing of the dependency must match the case of the access artifact source file base name whether or not the file system is case sensitive.
+Let's say we look up contact IDs by full name quite frequently.  It might be helpful to have a view for that:
+
+```console
+$ VISUAL=atom xmigra new --view contact_names_and_ids
+```
+
+I get a file containing:
+
+```
+---
+define: function
+sql: |
+  CREATE VIEW [{filename}]
+  AS SELECT <<<query>>>;
+```
+
+Let's fix the view SQL with a real definition (don't forget the YAML indentation):
+
+```SQL
+CREATE VIEW [{filename}]
+AS SELECT full_name, id
+FROM contact_fullnames
+WHERE full_name IS NOT NULL;
+```
+
+Ah, but now we have a dependency on the `contact_fullnames` view.  Let's add a declaration for this to the file:
+
+```yaml
+referencing:
+  - contact_fullnames
+```
+
+XMigra's dependency declaration system for views (and user-defined functions) will resolve the correct order of definition when generating an upgrade script.  Each source file that needs to declare one or more dependencies should include this top-level `referencing` key mapping to a sequence of names of the pre-requisite artifacts.  Please be careful about the case of the entries and any YAML special characters -- the casing of the dependency must match the case of the access artifact source file base name whether or not the file system is case sensitive.
 
 ### Yey!  I Never Have To Make Another ALTER VIEW Migration -- Ever!
 
@@ -75,7 +107,7 @@ FROM contacts;
 
 ### Renaming the Access Artifact
 
-XMigra requires that the SQL given in an access artifact source file create the appropriate type of object (as indicated by the `define` key) in the database _having the same name as the source file_ (excluding the `.yaml` extension).  This makes locating the source file that defines the access artifact easy.  It also makes spelling errors in the access artifact name (either in the file name or the `CREATE` statement) obvious very quickly.  But if you have to write the name into the SQL _and_ give it as the file name, **it's not DRY.**
+XMigra requires that the SQL given in an access artifact source file create the appropriate type of object (as indicated by the `define` key) in the database _having the same name as the source file_ (excluding the `.yaml` extension).  This makes locating the source file that defines the access artifact easy.  It also makes spelling errors in the access artifact name (either in the file name or the `CREATE` statement) obvious very quickly.  But if you have to write the name into the SQL _and_ give it as the file name, **it's not [DRY](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself).**
 
 The purpose of the metavariable is to remove a redundancy between the name of the file and the name of the database object it creates.  This means that renaming the source file for the object will result in renaming the object created without any need to modify the SQL.  Using the metavariable makes it all DRY again.
 
