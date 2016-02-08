@@ -22,7 +22,7 @@ There are several ways to specify a handler other than the default "warn on stan
 
 ## The Second Migration
 
-Our new migration file looks like:
+Our new migration file looks mostly like:
 
 ```yaml
 ---
@@ -33,7 +33,7 @@ changes:
 - "<<<<< WHAT THIS MIGRATION CHANGES >>>>>"
 ```
 
-This really isn't different from our [[first migration that created the contacts table|Tutorial: Create a Table]], except that the `starting from` lists our previous migration instead of `empty database`.  Let's fill in the placeholders to make it:
+This really isn't different from our [[first migration that created the contacts table|Tutorial: Create a Table]], except that the `starting from` lists our previous migration instead of `empty database`.  If you are following along on your own, the date in the `starting from` field will be different because it will be the date you created the first migration file (as will be the date included in that migration file's name).  Let's fill in the placeholders to make it:
 
 ```yaml
 ---
