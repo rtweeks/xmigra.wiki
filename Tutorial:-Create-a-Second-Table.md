@@ -41,7 +41,7 @@ starting from: 2016-01-03 create_contacts_table
 sql: |
   CREATE TABLE conversation_notes (
     id BIGSERIAL PRIMARY KEY,
-    contact_id NOT NULL
+    contact_id INTEGER NOT NULL
       CONSTRAINT FK_conversation_notes_contact REFERENCES contacts (id)
       ON DELETE CASCADE
       ON UPDATE CASCADE,

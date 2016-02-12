@@ -284,6 +284,31 @@ constraints:
 
 This is practically a plain-English description of what we would find if we set up an empty database, ran the upgrade script, and asked the database for the structure of the orders table -- only nobody wasted the time but just opened a text file, and database tools often don't offer all of this information in one place.  Additionally, as a [[later tutorial step|Tutorial: Change a Declarative Table]] shows, changes to this file can be converted into suggested SQL commands in a migration (just as the initial creation of this file was), which supports keeping this file up-to-date in a fairly [DRY](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself) way.
 
+## I'm a Special Flower -- Your YAML Dialect Isn't Obscure Enough for Me!
+
+XMigra gives you extra help if you choose from among its limited set of supported declarative object types (as we listed above with `xmigra decldoc`).  But it you want to strike out into the wild, XMigra is fine with that, too.  You can use any YAML schema you like (as long as the tag on the top-level object is not one recognized by XMigra) and XMigra will still notify you when the file is created, changed, or deleted.  `xmigra impdecl` will generate a skeleton for the implementing migration including a text diff, but it won't even attempt to suggest any SQL -- the program won't have any idea how to interpret what you've put in that file.
+
+It is possible to extend XMigra's type support.  I'd recommend looking at [the implementation of the `!table` schema](https://github.com/rtweeks/xmigra/blob/develop/lib/xmigra/declarative_support/table.rb), espcially the `initialize`, `creation_sql`, `sql_to_effect_from`, and `destruction_sql` methods.  Probably the best way to trigger inclusion of your declarative schema would be with an `XMigra plugin` declaration (see "XMigra plugin" in `xmigra overview`) in `database.yaml` that doesn't actually activate a plugin.
+
+## Doing It Right
+
+Changing the declarative file after implementing a migration but before committing it is a _really bad_ idea.  The sequence that won't make you pull out your hair is:
+
+* Create, edit, or delete the declarative file.
+* _(optional)_ Commit the declarative change.
+* Implement the declarative change with a migration via `xmigra impdecl`.
+* Commit the declarative change, the new contents of `structure/head.yaml`, and the new contents of the declarative file (if they have not yet been committed).
+
+## Doing It Wrong
+
+Ok, so you (or I) made a mistake in the declarative file and the implementing migration doesn't contain any SQL to implement the change.  If you followed the rules for "Doing It Right", you'll be able to:
+
+* Delete the implementing migration.
+* Revert the `structure/head.yaml` file.
+* Fix your declarative file.
+
+The rule of XMigra's declarative support is, "If something goes wrong while trying to work out the suggested SQL, create the migration and include a comment on what went wrong but let the user figure it out."
+
 ## Moving On
 
 The structure/declarative system allows you (and your team) to keep the expected structure and constraints of database tables listed in text files.  Next you'll see how to [[take tables that weren't managed declaratively and get them under declarative management and vice-versa|Tutorial: Make an Existing Table Declarative]] or you can return the to [[Table of Contents|Tutorial]].
