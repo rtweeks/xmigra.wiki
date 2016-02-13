@@ -20,7 +20,8 @@ $ VISUAL=atom xmigra new --index contacts_last_name
 
 There is no output from this command (if it is successful), but it does open an editor window with the file contents:
 
-```
+```yaml
+# indexes/contacts_last_name.yaml
 ---
 sql: |
   CREATE INDEX [{filename}]
@@ -33,7 +34,8 @@ What we see here is obviously not valid SQL.  We need to fill out the table and 
 
 Let's make the file look like this:
 
-```
+```yaml
+# indexes/contacts_last_name.yaml
 ---
 sql: |
   CREATE INDEX contacts_last_name

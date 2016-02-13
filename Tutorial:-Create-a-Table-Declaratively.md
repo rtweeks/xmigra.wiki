@@ -116,6 +116,7 @@ To get XMigra's support building our table, we need to start our file with
 SQL generation support by XMigra requires a list of columns included in the table, so add to the file to make it look like:
 
 ```yaml
+# structure/declarative/orders.yaml
 --- !table
 columns:
 - name: id
@@ -138,6 +139,7 @@ columns:
 We would like to require that the `contact_id` field reference the contacts table, so let's add a foreign key constraint to our YAML:
 
 ```yaml
+# structure/declarative/orders.yaml
 --- !table
 columns:
 - name: id
@@ -173,9 +175,10 @@ Declaratives without migration implementing current state:
 The 'xmigra impdecl' command may help resolve this error.
 ```
 
-Ahhhh, nuts.  Not quite magic, but it does suggest how to proceed: let's try `xmigra impdecl structure/declarative/orders.yaml` (and if `VISUAL` or `EDITOR` is set, the new file -- `strcuture/2016-02-07 orders-SP6JJ2CX7UTR.decl.yaml` when I run it -- will be opened in your specified editor):
+Ahhhh, nuts.  Not quite magic, but it does suggest how to proceed: let's try `xmigra impdecl structure/declarative/orders.yaml` (and if `VISUAL` or `EDITOR` is set, the new file -- `strcuture/2016-02-11 orders-SP6JJ2CX7UTR.decl.yaml` when I run it -- will be opened in your specified editor):
 
 ```yaml
+# strcuture/2016-02-11 orders-SP6JJ2CX7UTR.decl.yaml
 ---
 starting from: 2016-02-07 add_phone_and_email_to_contacts
 does: creation
@@ -226,11 +229,11 @@ We get a delta of the file (essentially just the contents, as it is a new file) 
 ```console
 $ xmigra upgrade
 Implementing migrations with questionable SQL:
-    /Users/richardt/xmtut/tutorial/database/structure/2016-02-07 orders-SP6JJ2CX7UTR.decl.yaml
+    /Users/richardt/xmtut/tutorial/database/structure/2016-02-11 orders-SP6JJ2CX7UTR.decl.yaml
  (XMigra::DeclarativeMigration::QuestionableImplementationError)
 ```
 
-Oooph.  Why does it say the implementation is questionable?  The truth is that XMigra is not really heavily into the business of generating SQL because there are too many considerations and aspects that are DBMS-specific as well as specific to your particular implementation.  The generated file must be edited to, at the very least, remove the `implementation qualification: suggested command sequence` section.  If there is an `implementation qualification` key at the top level of the implementing migration for a declarative change, XMigra will not generate an upgrade script.  (And remember, XMigra doesn't currently allow any changes once the file is incorporated into the production migration chain, so _test before committing_.)  Let's accept this SQL by removing the offending line and rerunning the command:
+Oooph.  Why does it say the implementation is questionable?  The truth is that XMigra is not really heavily into the business of generating SQL because there are too many considerations and aspects that are DBMS-specific as well as specific to your particular implementation.  The generated file must be edited to, at the very least, remove the `implementation qualification: suggested command sequence` section.  If there is an `implementation qualification` key at the top level of the implementing migration for a declarative change, XMigra will not generate an upgrade script.  (And remember, XMigra doesn't currently allow any changes once the file is incorporated into the production migration chain, so _test before committing to your mainline_.)  Let's accept this SQL by removing the offending line and rerunning the command:
 
 ```sql
 ---------- SNIP ----------
@@ -257,6 +260,7 @@ Eternal adoration from the developers who will maintain your project :-)
 While XMigra does not directly use the `structure/declarative/orders.yaml` file to generate the upgrade script, that file will probably be kept up-to-date with the expected structure of the orders table.  Any programmer with the source tree can open that file and see that the orders table has:
 
 ```yaml
+# structure/declarative/orders.yaml
 --- !table
 columns:
 - name: id
@@ -282,13 +286,13 @@ constraints:
       contact_id: id
 ```
 
-This is practically a plain-English description of what we would find if we set up an empty database, ran the upgrade script, and asked the database for the structure of the orders table -- only nobody wasted the time but just opened a text file, and database tools often don't offer all of this information in one place.  Additionally, as a [[later tutorial step|Tutorial: Change a Declarative Table]] shows, changes to this file can be converted into suggested SQL commands in a migration (just as the initial creation of this file was), which supports keeping this file up-to-date in a fairly [DRY](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself) way.
+This is practically a plain-English description of what we would find if we set up an empty database, ran the upgrade script, and asked the database for the structure of the orders table -- only nobody wasted the time but just opened a text file, and database tools often don't offer all of this information in one place.  Additionally, as a [[later tutorial step|Tutorial: Change a Declarative Table]] shows, changes to this file can be converted into suggested SQL commands in a migration (just as the initial creation of this file was), which supports keeping this file up-to-date in a fairly [DRY](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself) way.  This system also supports static comparison between the expected database structure and the database access code.
 
 ## I'm a Special Flower -- Your YAML Dialect Isn't Obscure Enough for Me!
 
 XMigra gives you extra help if you choose from among its limited set of supported declarative object types (as we listed above with `xmigra decldoc`).  But it you want to strike out into the wild, XMigra is fine with that, too.  You can use any YAML schema you like (as long as the tag on the top-level object is not one recognized by XMigra) and XMigra will still notify you when the file is created, changed, or deleted.  `xmigra impdecl` will generate a skeleton for the implementing migration including a text diff, but it won't even attempt to suggest any SQL -- the program won't have any idea how to interpret what you've put in that file.
 
-It is possible to extend XMigra's type support.  I'd recommend looking at [the implementation of the `!table` schema](https://github.com/rtweeks/xmigra/blob/develop/lib/xmigra/declarative_support/table.rb), espcially the `initialize`, `creation_sql`, `sql_to_effect_from`, and `destruction_sql` methods.  Probably the best way to trigger inclusion of your declarative schema would be with an `XMigra plugin` declaration (see "XMigra plugin" in `xmigra overview`) in `database.yaml` that doesn't actually activate a plugin.
+It is possible to [[extend XMigra's type support|Extending Declarative SQL Generation]].  I'd recommend looking at [the implementation of the `!table` schema](https://github.com/rtweeks/xmigra/blob/develop/lib/xmigra/declarative_support/table.rb), espcially the `initialize`, `creation_sql`, `sql_to_effect_from`, and `destruction_sql` methods.  Probably the best way to trigger inclusion of your declarative schema would be with an `XMigra plugin` declaration (see "XMigra plugin" in `xmigra overview`) in `database.yaml` that doesn't actually activate a plugin.
 
 ## Doing It Right
 

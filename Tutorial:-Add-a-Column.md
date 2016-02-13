@@ -13,6 +13,7 @@ $ xmigra new add_phone_and_email_to_contacts
 and change the new `.yaml` file to contain (leaving the `starting from` alone -- it needs to reference the previous migration _you_ created, which may have a different date):
 
 ```yaml
+# structure/2016-02-07 add_phone_and_email_to_contacts.yaml
 ---
 starting from: 2016-02-06 create_conversation_notes_table
 sql: |

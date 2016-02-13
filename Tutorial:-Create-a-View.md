@@ -51,7 +51,8 @@ $ VISUAL=atom xmigra new --view contact_names_and_ids
 
 I get a file containing:
 
-```
+```yaml
+# access/contact_names_and_ids.yaml
 ---
 define: function
 sql: |
@@ -61,7 +62,7 @@ sql: |
 
 Let's fix the view SQL with a real definition (don't forget the YAML indentation):
 
-```SQL
+```sql
 CREATE VIEW [{filename}]
 AS SELECT full_name, id
 FROM contact_fullnames

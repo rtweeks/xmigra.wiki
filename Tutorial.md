@@ -2,6 +2,8 @@ This tutorial is a work in progress.  Please help out if you can!
 
 The tutorial guide below provides a good idea of the capabilities of XMigra.  If the topic is not yet documented here, or if your particular needs exceed what is covered, check out the tool's own documentation -- the `overview` command gives an in-depth overview and the `help` command can provide details on all subcommands.
 
+**Note:** Many files in this tutorial are shown with comments giving their file names.  These are not necessary and only appear here so the authors can remember which file is being referenced :-)
+
 **Note:** XMigra treats _views_, _stored procedures_, and _user-defined functions_ very similarly; please consider any mention of a _view_ in the tutorial page titles below as any of the three -- the linked page will document them all.
 
 1. [[Setup|Tutorial: Setup]]
