@@ -43,16 +43,10 @@ Save this file, and you are ready to generate a new upgrade script that includes
 
 ...which references another view, which puts the data in a box and mails it...
 
-Let's say we look up contact IDs by full name quite frequently.  It might be helpful to have a view for that:
+Let's say we look up contact IDs by full name quite frequently.  It might be helpful to have a view for that (`EDITOR=cat` will dump the new file to STDOUT):
 
 ```console
-$ VISUAL=atom xmigra new --view contact_names_and_ids
-```
-
-I get a file containing:
-
-```yaml
-# access/contact_names_and_ids.yaml
+$ EDITOR=cat xmigra new --view contact_names_and_ids
 ---
 define: function
 sql: |
@@ -60,7 +54,7 @@ sql: |
   AS SELECT <<<query>>>;
 ```
 
-Let's fix the view SQL with a real definition (don't forget the YAML indentation):
+Let's fix the view SQL (in the editor of your choice) with a real definition (don't forget the YAML indentation):
 
 ```sql
 CREATE VIEW [{filename}]

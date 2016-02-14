@@ -15,6 +15,7 @@ For each migration `.yaml` file you have in your `structure` subdirectory, you c
 Let's add `rollback/2016-01-03 create_contacts_table.sql` with these contents:
 
 ```SQL
+-- rollback/2016-01-03 create_contacts_table.sql
 DROP TABLE contacts;
 ```
 

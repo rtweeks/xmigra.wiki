@@ -15,13 +15,7 @@ In our sample database we recognize that, as our business grows, scanning the ta
 As with the last step, the `xmigra new` command, this time with the `--index` flag, will create the skeleton file for us and open it in an editor.  The name given for the index definition file must be unique to the entire XMigra schema, so incorporating the name of the table into the name of the index is a good idea.  Let's make the file:
 
 ```console
-$ VISUAL=atom xmigra new --index contacts_last_name
-```
-
-There is no output from this command (if it is successful), but it does open an editor window with the file contents:
-
-```yaml
-# indexes/contacts_last_name.yaml
+$ EDITOR=cat xmigra new --index contacts_last_name
 ---
 sql: |
   CREATE INDEX [{filename}]
