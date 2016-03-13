@@ -148,10 +148,10 @@ created in the migration SQL.
 ## No Gratuitous Index Recreation
 
 Where code in the database is efficient to replace regularly, the same cannot
-be said of indexes.  Index creation (and even to some extent deletion) on a
+be said of indexes.  Index creation (and even, to some extent, deletion) on a
 large table can easily be a time-intensive operation, proportional or
 supralinear to the number of records in the table.  XMigra makes provision to
-create or re-create and index only when the definition is newly introduced or
+create or re-create an index only when the definition is newly introduced or
 changed, avoiding unnecessary processing.  This is currently implemented as
 "the SQL defining the index is not changed at all," and does not parse to the
 SQL token level.
@@ -209,7 +209,7 @@ resulting SQL.
 <span style="font-size: smaller">
 <a name="modifying_no_config">2</a>: If you are just modifying the sources
 (e.g. adding new migrations, defining views, etc.), you will not need to
-configure _anything_ about the server; the server type and any any RDBMS
+configure _anything_ about the server; the server type and any RDBMS
 specific settings will already be established, even if you have never before
 run the tool from the machine you are working on.
 </span>
@@ -218,6 +218,7 @@ run the tool from the machine you are working on.
 <a name="changes_for_transactionality">3</a>: Some systems, such as Microsoft
 SQL Server, require the SQL from the source files be rendered as string
 literals in order to achieve the transactionality XMigra aims to provide.
+This involves escaping any apostrophes in the source SQL by doubling them.
 </span>
 
 <span style="font-size: smaller">
