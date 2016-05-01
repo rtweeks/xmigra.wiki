@@ -24,7 +24,7 @@ which opens up the newly created file in my editor (use `EDITOR` instead of `VIS
 
 Looking at this we see that the file is declaring creation of a view (`define: view`) and providing some SQL (`sql: |` followed by a block of SQL)...except what is that `[{filename}]` thing?  That doesn't look like SQL!
 
-XMigra support a _filename metavariable_, a text pattern in the SQL of access artifacts that is replaced with name of the file (without the `.yaml` extension) before the SQL is added to the upgrade script.  A [later section](#access-artifact-file-names) gives additional details on the benefits of and XMigra's tools surrounding this metavariable.
+XMigra supports a _filename metavariable_, a text pattern in the SQL of access artifacts that is replaced with name of the file (without the `.yaml` extension) before the SQL is added to the upgrade script.  A [later section](#access-artifact-file-names) gives additional details on the benefits of and XMigra's tools surrounding this metavariable.
 
 Let's change the SQL to be (remember, it has to be indented in the `.yaml` file with spaces):
 

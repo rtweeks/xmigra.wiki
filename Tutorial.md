@@ -20,7 +20,7 @@ The tutorial guide below provides a good idea of the capabilities of XMigra.  If
     1. [[Change a Declarative Table|Tutorial: Change a Declarative Table]]
     1. [[Assign Permissions|Tutorial: Assign Permissions]]
     1. [[Alter a View|Tutorial: Alter a View]]
-    1. [[Rename a View|Tutorial: Rename a View]]
+    1. [[Create a Modified Clone of a View|Tutorial: Create a Modified Clone of a View]]
 1. Multi-Branch Support
     1. [[Changes in the "access" Directory|Tutorial: Changes in the "access" Directory (Branched)]]
     1. [[Changes in the "structure" Directory|Tutorial: Changes in the "structure" Directory (Branched)]]

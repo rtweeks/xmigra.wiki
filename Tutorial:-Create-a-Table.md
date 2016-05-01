@@ -81,7 +81,7 @@ Although XMigra did not open this file in the editor, it did generate it with th
 latest change: 2016-01-03 create_contacts_table
 ```
 
-This indicates that our migration is the most recent migration included in the migration chain.  Use of `xmigra new` (or `xmigra new --migration` keeps this file pointed at the most recent migration.  Of course, if this is modified in separate branches, a conflict will occur when the changes are merged together -- but this is a feature and not a bug, and XMigra provides [[assistance for resolving the condition|Tutorial: Changes in the "structure" Directory (Branched)]].
+This indicates that our migration is the most recent migration included in the migration chain.  Use of `xmigra new` (or `xmigra new --migration`) keeps this file pointed at the most recent migration.  Of course, if this is modified in separate branches, a conflict will occur when the changes are merged together -- but this is a feature and not a bug, and XMigra provides [[assistance for resolving the condition|Tutorial: Changes in the "structure" Directory (Branched)]].
 
 ## Generating the Upgrade Script
 
