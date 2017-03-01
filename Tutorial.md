@@ -24,8 +24,8 @@ The tutorial guide below provides a good idea of the capabilities of XMigra.  If
 1. Multi-Branch Support
     1. [[Changes in the "access" Directory|Tutorial: Changes in the "access" Directory (Branched)]]
     1. [[Changes in the "structure" Directory|Tutorial: Changes in the "structure" Directory (Branched)]]
-    1. [[Changes in the "structure/declarative" Directory|Tutorial: Changes in the "structure/declarative" Directory (Branched)]]
     1. [[Changes in the "indexes" Directory|Tutorial: Changes in the "indexes" Directory (Branched)]]
 1. Final Topics
     1. [[Reviewing Structural Change History|Tutorial: Reviewing Structural Change History]]
     1. [[Rendering a View|Tutorial: Rendering a View]]
+    1. [[Branch Upgrades|Tutorial: Branch Upgrades]]
