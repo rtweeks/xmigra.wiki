@@ -76,7 +76,7 @@ Each migration records the previous migration in the migration chain, guaranteei
 
 Although XMigra did not open this file in the editor, it did generate it with the content:
 
-```
+```yaml
 ---
 latest change: 2016-01-03 create_contacts_table
 ```
@@ -87,7 +87,7 @@ This indicates that our migration is the most recent migration included in the m
 
 XMigra effects changes to the database via an upgrade script, but never runs the script itself.  The `xmigra upgrade` command just dumps the upgrade script to STDOUT.  In the grand Unix tradition, this can be piped to a command-line database client for execution -- but XMigra doesn't know anything about that.  It can also be sent to a file for compliance management or a review procedure; it's all the same to XMigra.
 
-```
+```console
 $ xmigra upgrade
 -- XMigra Tutorial Upgrade Script
 -- *********************************************************

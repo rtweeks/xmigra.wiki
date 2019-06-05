@@ -369,7 +369,7 @@ After Michael and team merge and `xmigra unbranch`, they can commit their change
 
 ## On Parallel Modification of Declaratives
 
-In this case, we saw what happens when two declarative files and their implementing migrations are merged.  If the merge was of two different changes to the same declarative, the version status of the declarative file and the latest implementing migration will "decohere," since the merge (no matter which side merges to which) requires writing a change to the declarative file but not to an implementing migration.  In this case, `xmigra unbranch` will write a `pre-unbranch` key at the top level of the latest implementing migration to make sure its latest change is in no later commit than the change to the declarative it implements.  The value associated with this key is the commit identifier for the previous revision of the implementing migration.
+In this case, we saw what happens when migration changes from two declarative files and their implementing migrations are merged into the master migration chain.  If the merge was of two different changes to the same declarative, the version status of the declarative file and the latest implementing migration will "decohere," since the merge (no matter which side merges to which) requires writing a change to the declarative file but not to an implementing migration.  In this case, `xmigra unbranch` will write a `pre-unbranch` key at the top level of the latest implementing migration to make sure its latest change is in no later commit than the change to the declarative it implements.  The value associated with this key is the commit identifier for the previous revision of the implementing migration.
 
 
 ## Moving On

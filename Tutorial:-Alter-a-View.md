@@ -7,6 +7,8 @@ All commands run here are run in the `database` subdirectory of the Git working 
 
 After a security debacle centering on release of sensitive data, we have a new mandate on database design from management: no query (including view definitions) may use `*` for column selection.  We need to update our `contact_fullnames` view.  It turns out we don't use mailing address information when we are querying this view, so we'll leave those fields out.
 
+**Hint:** The diff below can be applied using `patch -p2`
+
 ```Diff
 diff --git a/database/access/contact_fullnames.yaml b/database/access/contact_fullnames.yaml
 index 8b4c7c3..2f43c98 100644

@@ -1,6 +1,6 @@
 ## Get XMigra
 
-```
+```console
 $ gem install xmigra '~>1.6'
 ```
 
@@ -8,7 +8,7 @@ Or add `gem 'xmigra', '~>1.6'` (possibly with `:group => :development`) to your 
 
 ## Set Up a Version Controlled Project
 
-```
+```console
 $ mkdir tutorial
 $ cd tutorial
 $ git init
@@ -22,14 +22,14 @@ $ git init
 
 All files used by XMigra for a project live in one filesystem subtree.  Create a folder to hold the XMigra files as part of the project.
 
-```
+```console
 $ mkdir database
 $ cd database
 ```
 
 ## Initialize the XMigra Schema
 
-```
+```console
 $ xmigra init
 ====== Supported Database Systems ======
 
@@ -54,7 +54,7 @@ Input ends on a line containing nothing but a single '.'.
 ```
 
 This creates a `database.yaml` file in the `tutorial/database` folder, containing:
-```
+```yaml
 ---
 system: PostgreSQL
 script comment: "-- XMigra Tutorial Upgrade Script\n"
@@ -62,9 +62,12 @@ script comment: "-- XMigra Tutorial Upgrade Script\n"
 
 Just add that to the Git repository and commit:
 
-```
+```console
 $ git add database.yaml
 $ git commit -m "Add XMigra schema setup"
+[master (root-commit) 45e1ba8] Add XMigra schema setup
+ 1 file changed, 3 insertions(+)
+ create mode 100644 database/database.yaml
 ```
 
 ## Ready to Roll

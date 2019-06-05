@@ -43,7 +43,7 @@ This will give us two roles with which to work: `clerk` and `manager`.
 
 ## Doling Out the Goods
 
-XMigra tracks the permissions it grants in the `permissions.yaml` file in the same folder as the `database.yaml` file.  We're going to give the `clerk` role permission to `SELECT` from all the tables in the `public` schema.
+XMigra tracks the permissions it grants in the `permissions.yaml` file in the same folder as the `database.yaml` file.  We're going to give the `clerk` role permission to `SELECT` from all the tables in the `public` schema and the `manager` role permission to `SELECT`, `INSERT`, `UPDATE`, or `DELETE` on those same tables.
 
 ```yaml
 # permissions.yaml

@@ -108,4 +108,4 @@ If you want to go the other way -- from a table managed declaratively to strictl
 
 ## Moving On
 
-Tables or other database objects can move in and out of declarative management -- now on [[to see what can be done with object that are managed declaratively|Tutorial: Change a Declarative Table]] or go back to the [[Table of Contents|Tutorial]].
+Tables or other database objects can move in and out of declarative management -- now on [[to see what can be done with objects that are managed declaratively|Tutorial: Change a Declarative Table]] or go back to the [[Table of Contents|Tutorial]].

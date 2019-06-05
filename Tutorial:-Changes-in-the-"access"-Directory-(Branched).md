@@ -78,8 +78,8 @@ They take to `access/company_contacts.yaml` and make the changes like:
 $ patch -p1 <<END_OF_PATCH
 diff --git a/database/access/company_contacts.yaml b/database/access/company_contacts.yaml
 index 0c35374..fa1ac6b 100644
---- a/database/access/company_contacts.yaml
-+++ b/database/access/company_contacts.yaml
+--- a/access/company_contacts.yaml
++++ b/access/company_contacts.yaml
 @@ -6,7 +6,8 @@ sql: |
      id,
      company,

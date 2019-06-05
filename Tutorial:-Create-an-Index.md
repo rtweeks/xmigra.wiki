@@ -18,13 +18,11 @@ As with the last step, the `xmigra new` command, this time with the `--index` fl
 $ EDITOR=cat xmigra new --index contacts_last_name
 ---
 sql: |
-  CREATE INDEX [{filename}]
+  CREATE INDEX contacts_last_name
   ON <<<table>>> (<<<columns>>>);
 ```
 
-What we see here is obviously not valid SQL.  We need to fill out the table and columns to be indexed but we also, contrary to how it [[works with views|Tutorial: Create a View]], have to replace `[{filename}]` with the base name of this file (excluding the `.yaml` extension).  This last necessity is [an open bug](https://github.com/rtweeks/xmigra/issues/14) -- the XMigra command should have handled that task for us.
-
-[[As with access artifacts|Tutorial: Create a View]], XMigra requires this SQL to define an index with the same name as the file containing it.  XMigra explicitly does not provide the filename metavariable in these files because dealing [idempotently](https://en.wikipedia.org/wiki/Idempotence) with a rename (especially if the old name is later reused) is hideously difficult, especially because Git and Subversion have a hard time recognizing and expressing the rename to XMigra.  (This is irrelevant to access artifacts because they all get destroyed and recreated in each upgrade.)  Therefore, renaming an index definition file causes XMigra to drop the old index and create a new index.  The need to manually change the index name in the definition is intended to remind XMigra users of this fact, since the change to the file will also indicate a drop and re-create of the index in the database.
+What we see here is obviously not valid SQL.  We need to fill out the table and columns to be indexed.  [[As with access artifacts|Tutorial: Create a View]], XMigra requires this SQL to define an index with the same name as the file containing it.  XMigra explicitly does not provide the filename metavariable in these files because dealing [idempotently](https://en.wikipedia.org/wiki/Idempotence) with a rename (especially if the old name is later reused) is hideously difficult, especially because Git and Subversion have a hard time recognizing and expressing the rename to XMigra.  (This is irrelevant to access artifacts because they all get destroyed and recreated in each upgrade.)  Therefore, renaming an index definition file causes XMigra to drop the old index and create a new index.  The need to manually change the index name in the definition is intended to remind XMigra users of this fact, since the change to the file will also indicate a drop and re-create of the index in the database.
 
 Let's make the file look like this:
 
