@@ -31,4 +31,4 @@ Although this is a minor tool in the toolkit, it applies several aspects of the 
 
 ## Moving On
 
-XMigra is not secretive about what SQL will be used to create the access artifacts defined in the `access` directory; `xmigra history` provides it exactly as the database will process it, modifications from plugins, substitution of filename metavariable, and all.  From here, you can go on to the topic of [release branch upgrade scripts|Tutorial: Branch Upgrades] or return to the [[Table of Contents|Tutorial]].
+XMigra is not secretive about what SQL will be used to create the access artifacts defined in the `access` directory; `xmigra history` provides it exactly as the database will process it, modifications from plugins, substitution of filename metavariable, and all.  From here, you can go on to the topic of [[release branch upgrade scripts|Tutorial: Branch Upgrades]] or return to the [[Table of Contents|Tutorial]].
