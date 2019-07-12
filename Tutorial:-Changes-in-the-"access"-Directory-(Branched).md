@@ -23,7 +23,7 @@ Switched to a new branch 'feature/CM-17'
 
 Then they modify the company_contacts file as if they had done:
 
-````console
+```console
 $ patch -p1 <<END_OF_PATCH
 diff --git a/database/access/company_contacts.yaml b/database/access/company_contacts.yaml
 index 0c35374..492cf3d 100644
