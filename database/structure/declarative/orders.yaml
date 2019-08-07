@@ -20,6 +20,9 @@ columns:
   type: date
   nullable: false
 
+- name: shipping_address
+  type: text
+
 constraints:
   FK_orders_to_contacts:
     link to: contacts
