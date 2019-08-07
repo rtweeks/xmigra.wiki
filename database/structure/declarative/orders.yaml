@@ -16,6 +16,10 @@ columns:
   nullable: false
   default: "''"
 
+- name: placed
+  type: date
+  nullable: false
+
 constraints:
   FK_orders_to_contacts:
     link to: contacts

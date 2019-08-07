@@ -1,0 +1,23 @@
+---
+starting from: 2019-08-07 conversation_notes-SP6JJ2CX7UTR.decl
+does: revision
+of object: orders
+to realize: "/MiVyLaPeGlS8+gvgQOMXw=="
+delta: |-
+  diff --git a/database/structure/declarative/orders.yaml b/database/structure/declarative/orders.yaml
+  index af81156..30ad4bc 100644
+  --- a/database/structure/declarative/orders.yaml
+  +++ b/database/structure/declarative/orders.yaml
+  @@ -16,6 +16,10 @@ columns:
+     nullable: false
+     default: "''"
+  +- name: placed
+  +  type: date
+  +  nullable: false
+  +
+   constraints:
+     FK_orders_to_contacts:
+       link to: contacts
+sql: |
+  ALTER TABLE orders ADD COLUMN placed date NOT NULL;
+description: Declarative revision of orders

@@ -1,0 +1,9 @@
+---
+starting from: 2019-08-07 orders-2HTFT2GFOQEF.decl
+sql: |
+  ALTER TABLE orders ADD COLUMN shipping_address text;
+description: Add shipping to orders
+changes:
+- public
+- public.orders
+- orders
