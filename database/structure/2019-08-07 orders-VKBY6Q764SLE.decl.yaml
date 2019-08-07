@@ -1,0 +1,44 @@
+---
+starting from: 2019-08-07 orders-TCDRLDRJ73EA.decl
+does: destruction
+of object: orders
+to realize: DELETED
+delta: |-
+  diff --git a/database/structure/declarative/orders.yaml b/database/structure/declarative/orders.yaml
+  deleted file mode 100644
+  index ded4f51..0000000
+  --- a/database/structure/declarative/orders.yaml
+  +++ /dev/null
+  @@ -1,30 +0,0 @@
+  ---- !table
+  -columns:
+  -- name: id
+  -  type: SERIAL
+  -  primary key: true
+  -
+  -- name: contact_id
+  -  type: integer
+  -  nullable: false
+  -
+  -- name: total
+  -  type: decimal(16, 4)
+  -
+  -- name: details
+  -  type: text
+  -  nullable: false
+  -  default: "''"
+  -
+  -- name: placed
+  -  type: date
+  -  nullable: false
+  -
+  -- name: shipping_address
+  -  type: text
+  -
+  -constraints:
+  -  FK_orders_to_contacts:
+  -    link to: contacts
+  -    columns:
+  -      contact_id: id
+sql: DROP TABLE orders;
+description: Declarative destruction of orders
