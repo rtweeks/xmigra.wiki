@@ -1,0 +1,20 @@
+---
+starting from: empty database
+sql: |
+  CREATE TABLE contacts (
+    id SERIAL PRIMARY KEY,
+    first_name VARCHAR(50),
+    last_name VARCHAR(50),
+    street VARCHAR(80),
+    street2 VARCHAR(50),
+    city VARCHAR(50),
+    state VARCHAR(10),
+    country VARCHAR(25) DEFAULT 'USA',
+    postal_code VARCHAR(15),
+    company VARCHAR(80)
+  );
+description: "Add contacts table"
+changes:
+  - public
+  - public.contacts
+  - contacts
