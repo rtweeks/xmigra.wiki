@@ -1,0 +1,4 @@
+---
+system: PostgreSQL
+script comment: |
+  -- XMigra Tutorial Upgrade Script
