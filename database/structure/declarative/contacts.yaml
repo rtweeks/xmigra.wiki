@@ -1,0 +1,40 @@
+--- !table
+columns:
+- name: id
+  type: SERIAL
+  primary key: true
+
+- name: first_name
+  type: VARCHAR(50)
+
+- name: last_name
+  type: VARCHAR(50)
+
+- name: street
+  type: VARCHAR(80)
+
+- name: street2
+  type: VARCHAR(50)
+
+- name: city
+  type: VARCHAR(50)
+
+- name: state
+  type: VARCHAR(10)
+
+- name: country
+  type: VARCHAR(25)
+  default: >-
+    'USA'
+
+- name: postal_code
+  type: VARCHAR(15)
+
+- name: company
+  type: VARCHAR(80)
+
+- name: phone
+  type: VARCHAR(15)
+
+- name: email
+  type: VARCHAR(60)

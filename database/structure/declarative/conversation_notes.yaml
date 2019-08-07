@@ -1,0 +1,26 @@
+--- !table
+columns:
+- name: id
+  type: BIGSERIAL
+  primary key: true
+
+- name: contact_id
+  type: INTEGER
+  nullable: false
+
+- name: timepoint
+  type: timestamp with time zone
+  nullable: false
+  default: CURRENT_TIMESTAMP
+
+- name: content
+  type: text
+  nullable: false
+
+constraints:
+  FK_conversation_notes_contact:
+    link to: contacts
+    columns:
+      contact_id: id
+    on delete: cascade
+    on update: cascade

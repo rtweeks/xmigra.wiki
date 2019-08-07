@@ -1,0 +1,40 @@
+---
+starting from: 2019-08-07 add_phone_and_email_to_contacts
+does: creation
+of object: orders
+to realize: gHcmSJfSPMPCAnuHNK0pug==
+delta: |-
+  +--- !table
+  +columns:
+  +- name: id
+  +  type: SERIAL
+  +  primary key: true
+  +
+  +- name: contact_id
+  +  type: integer
+  +  nullable: false
+  +
+  +- name: total
+  +  type: decimal(16, 4)
+  +
+  +- name: details
+  +  type: text
+  +  nullable: false
+  +  default: "''"
+  +
+  +constraints:
+  +  FK_orders_to_contacts:
+  +    link to: contacts
+  +    columns:
+  +      contact_id: id
+sql: |-
+  CREATE TABLE orders (
+    id SERIAL,
+    contact_id integer NOT NULL,
+    total decimal(16, 4),
+    details text CONSTRAINT DF_details DEFAULT '' NOT NULL,
+    CONSTRAINT PK_orders PRIMARY KEY (id),
+    CONSTRAINT FK_orders_to_contacts FOREIGN KEY (contact_id)
+      REFERENCES contacts (id)
+  );
+description: Declarative creation of orders

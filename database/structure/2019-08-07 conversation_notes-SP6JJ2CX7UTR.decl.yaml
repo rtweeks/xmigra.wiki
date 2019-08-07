@@ -1,0 +1,33 @@
+---
+starting from: 2019-08-07 contacts-SP6JJ2CX7UTR.decl
+does: adoption
+of object: conversation_notes
+to realize: RqE0PEX3Vk92olqM4xkiUg==
+delta: |-
+  +--- !table
+  +columns:
+  +- name: id
+  +  type: BIGSERIAL
+  +  primary key: true
+  +
+  +- name: contact_id
+  +  type: INTEGER
+  +  nullable: false
+  +
+  +- name: timepoint
+  +  type: timestamp with time zone
+  +  nullable: false
+  +  default: CURRENT_TIMESTAMP
+  +
+  +- name: content
+  +  type: text
+  +  nullable: false
+  +
+  +constraints:
+  +  FK_conversation_notes_contact:
+  +    link to: contacts
+  +    columns:
+  +      contact_id: id
+  +    on delete: cascade
+  +    on update: cascade
+description: Declarative adoption of conversation_notes

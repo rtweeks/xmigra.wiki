@@ -1,0 +1,11 @@
+---
+starting from: 2019-08-07 create_conversation_notes_table
+sql: |
+  ALTER TABLE contacts
+    ADD phone VARCHAR(15),
+    ADD email VARCHAR(60);
+description: "Add phone and email to contacts table"
+changes:
+- public
+- public.contacts
+- contacts
