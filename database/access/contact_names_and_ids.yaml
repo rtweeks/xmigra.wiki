@@ -1,0 +1,9 @@
+---
+define: view
+sql: |
+  CREATE VIEW [{filename}]
+  AS SELECT full_name, id
+  FROM contact_fullnames
+  WHERE full_name IS NOT NULL;
+referencing:
+  - contact_fullnames

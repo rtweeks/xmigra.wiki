@@ -1,0 +1,4 @@
+---
+sql: |
+  CREATE INDEX contacts_last_name
+  ON contacts (last_name);

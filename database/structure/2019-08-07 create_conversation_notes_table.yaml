@@ -1,0 +1,17 @@
+---
+starting from: 2019-08-06 create_contacts_table
+sql: |
+  CREATE TABLE conversation_notes (
+    id BIGSERIAL PRIMARY KEY,
+    contact_id INTEGER NOT NULL
+      CONSTRAINT FK_conversation_notes_contact REFERENCES contacts (id)
+      ON DELETE CASCADE
+      ON UPDATE CASCADE,
+    timepoint timestamp with time zone NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    content text NOT NULL
+  );
+description: Add conversation_notes table
+changes:
+- public
+- public.conversation_notes
+- conversation_notes

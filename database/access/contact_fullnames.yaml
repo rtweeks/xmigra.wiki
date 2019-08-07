@@ -1,0 +1,10 @@
+---
+define: view
+sql: |
+  CREATE VIEW [{filename}]
+  AS SELECT
+    *,
+    COALESCE(first_name || ' ', '') || last_name as full_name,
+    COALESCE(last_name || first_name, last_name, company) as sort_key
+  FROM contacts;
+
