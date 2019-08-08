@@ -4,12 +4,10 @@ sql: |
   CREATE VIEW [{filename}]
   AS SELECT
     id,
-    first_name,
-    last_name,
     company,
-    phone,
-    email,
     COALESCE(first_name || ' ', '') || last_name as full_name,
-    COALESCE(last_name || first_name, last_name, company) as sort_key
-  FROM contacts;
-
+    phone
+  FROM contacts
+  WHERE company IS NOT NULL
+  AND last_name IS NOT NULL
+  AND phone IS NOT NULL;
