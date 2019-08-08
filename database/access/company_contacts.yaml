@@ -6,7 +6,8 @@ sql: |
     id,
     company,
     COALESCE(first_name || ' ', '') || last_name as full_name,
-    phone
+    phone,
+    email
   FROM contacts
   WHERE company IS NOT NULL
   AND last_name IS NOT NULL
