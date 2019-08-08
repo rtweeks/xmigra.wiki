@@ -1,0 +1,11 @@
+---
+starting from: 2019-08-07 orders-VKBY6Q764SLE.decl
+sql: |
+  CREATE ROLE clerk;
+  CREATE ROLE manager;
+description: "Add roles"
+changes:
+- public
+- roles
+- clerk
+- manager
