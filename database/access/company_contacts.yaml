@@ -7,6 +7,7 @@ sql: |
     c.company,
     COALESCE(c.first_name || ' ', '') || c.last_name as full_name,
     c.phone,
+    c.email,
     COUNT(n.*) AS note_count
   FROM contacts c
   JOIN conversation_notes n
@@ -14,4 +15,4 @@ sql: |
   WHERE company IS NOT NULL
   AND last_name IS NOT NULL
   AND phone IS NOT NULL
-  GROUP BY c.id, c.company, full_name, c.phone;
+  GROUP BY c.id, c.company, full_name, c.phone, c.email;
