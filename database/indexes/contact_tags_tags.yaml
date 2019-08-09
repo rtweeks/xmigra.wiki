@@ -1,4 +1,4 @@
 ---
 sql: |
   CREATE INDEX contact_tags_tags
-  ON contact_tags (tag);
+  ON contact_tags (tag) WITH (FILLFACTOR=70);
