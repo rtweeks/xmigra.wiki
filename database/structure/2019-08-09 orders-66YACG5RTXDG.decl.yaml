@@ -1,0 +1,55 @@
+---
+starting from: 2019-08-07 create_security_roles
+does: creation
+of object: orders
+to realize: AG3YKyEkasKdVbXawWN53Q==
+delta: |-
+  diff --git a/database/structure/declarative/orders.yaml b/database/structure/declarative/orders.yaml
+  new file mode 100644
+  index 0000000..ded4f51
+  --- /dev/null
+  +++ b/database/structure/declarative/orders.yaml
+  @@ -0,0 +1,30 @@
+  +--- !table
+  +columns:
+  +- name: id
+  +  type: SERIAL
+  +  primary key: true
+  +
+  +- name: contact_id
+  +  type: integer
+  +  nullable: false
+  +
+  +- name: total
+  +  type: decimal(16, 4)
+  +
+  +- name: details
+  +  type: text
+  +  nullable: false
+  +  default: "''"
+  +
+  +- name: placed
+  +  type: date
+  +  nullable: false
+  +
+  +- name: shipping_address
+  +  type: text
+  +
+  +constraints:
+  +  FK_orders_to_contacts:
+  +    link to: contacts
+  +    columns:
+  +      contact_id: id
+sql: |-
+  CREATE TABLE orders (
+    id SERIAL,
+    contact_id integer NOT NULL,
+    total decimal(16, 4),
+    details text CONSTRAINT DF_details DEFAULT '' NOT NULL,
+    placed date NOT NULL,
+    shipping_address text,
+    CONSTRAINT PK_orders PRIMARY KEY (id),
+    CONSTRAINT FK_orders_to_contacts FOREIGN KEY (contact_id)
+      REFERENCES contacts (id)
+  );
+description: Declarative re-creation of orders
