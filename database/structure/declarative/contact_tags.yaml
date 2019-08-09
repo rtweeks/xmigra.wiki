@@ -1,0 +1,20 @@
+--- !table
+columns:
+  - name: contact_id
+    type: INTEGER
+    nullable: false
+  
+  - name: tag
+    type: VARCHAR(40)
+    nullable: false
+
+constraints:
+  PK_contact_tags:
+    columns: [contact_id, tag]
+  
+  FK_contact_tags_to_contacts:
+    link to: contacts
+    columns:
+      contact_id: id
+    on delete: cascade
+    on update: cascade
