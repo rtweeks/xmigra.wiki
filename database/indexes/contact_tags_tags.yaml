@@ -1,0 +1,4 @@
+---
+sql: |
+  CREATE INDEX contact_tags_tags
+  ON contact_tags (tag);
