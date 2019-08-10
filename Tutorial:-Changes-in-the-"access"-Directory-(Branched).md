@@ -35,12 +35,12 @@ index 0c35374..492cf3d 100644
    AS SELECT
 -    id,
 -    company,
--    COALESCE(first_name + ' ', '') + last_name as full_name,
+-    COALESCE(first_name || ' ', '') || last_name as full_name,
 -    phone
 -  FROM contacts
 +    c.id,
 +    c.company,
-+    COALESCE(c.first_name + ' ', '') + c.last_name as full_name,
++    COALESCE(c.first_name || ' ', '') || c.last_name as full_name,
 +    c.phone,
 +    COUNT(n.*) AS note_count
 +  FROM contacts c
@@ -59,7 +59,7 @@ They check their change in, publish it, and open a pull request for another deve
 ```console
 $ git add access/company_contacts.yaml
 $ git commit -m "CM-17: Add count of conversation notes to company_contacts"
-[feature/CM-17 134c962] CM-17: Add count of conversation notes to company_contacts
+[feature/CM-17 c8e9018] CM-17: Add count of conversation notes to company_contacts
  1 file changed, 10 insertions(+), 6 deletions(-)
 $ git push -u origin HEAD
 $ hub pull-request -m "[CM-17] Add count of conversation notes to company_contacts" -b master
@@ -68,7 +68,7 @@ $ hub pull-request -m "[CM-17] Add count of conversation notes to company_contac
 Meanwhile, Michael and his team are tackling CM-18.  They also start their branch from `master`:
 
 ```console
-$ git checkout -b feature/CM-18
+$ git checkout -b feature/CM-18 master
 Switched to a new branch 'feature/CM-18'
 ```
 
@@ -83,7 +83,7 @@ index 0c35374..fa1ac6b 100644
 @@ -6,7 +6,8 @@ sql: |
      id,
      company,
-     COALESCE(first_name + ' ', '') + last_name as full_name,
+     COALESCE(first_name || ' ', '') || last_name as full_name,
 -    phone
 +    phone,
 +    email
@@ -98,7 +98,7 @@ They check their change in, publish it, and open a pull request for another deve
 ```console
 $ git add access/company_contacts.yaml
 $ git commit -m "CM-18: Add email to company_contacts view"
-[feature/CM-18 177bcf5] CM-18: Add email to company_contacts view
+[feature/CM-18 3bdf1b4] CM-18: Add email to company_contacts view
  1 file changed, 2 insertions(+), 1 deletion(-)
 $ git push -u origin HEAD
 $ hub pull-request -m "[CM-18] Add email address to company_contacts" -b master
@@ -170,7 +170,7 @@ index d010c87,fa1ac6b..0000000
 ++<<<<<<< HEAD
  +    c.id,
  +    c.company,
- +    COALESCE(c.first_name + ' ', '') + c.last_name as full_name,
+ +    COALESCE(c.first_name || ' ', '') || c.last_name as full_name,
  +    c.phone,
  +    COUNT(n.*) AS note_count
  +  FROM contacts c
@@ -179,7 +179,7 @@ index d010c87,fa1ac6b..0000000
 ++=======
 +     id,
 +     company,
-+     COALESCE(first_name + ' ', '') + last_name as full_name,
++     COALESCE(first_name || ' ', '') || last_name as full_name,
 +     phone,
 +     email
 +   FROM contacts
@@ -202,7 +202,7 @@ sql: |
   AS SELECT
     c.id,
     c.company,
-    COALESCE(c.first_name + ' ', '') + c.last_name as full_name,
+    COALESCE(c.first_name || ' ', '') || c.last_name as full_name,
     c.phone,
     c.email,
     COUNT(n.*) AS note_count
@@ -222,7 +222,7 @@ After resolving the conflict in the code, Rachel's team _tests the script_ (!), 
 ```console
 $ git add access/company_contacts.yaml
 $ git commit --no-edit
-[feature/CM-17 8a501f9] Merge branch 'master' into feature/CM-17
+[feature/CM-17 d5cb5ff] Merge branch 'master' into feature/CM-17
 $ git push
 ```
 

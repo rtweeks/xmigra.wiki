@@ -89,10 +89,10 @@ Changes to be committed:
 	new file:   structure/head.yaml
 
 $ git commit -m "Add contacts table to database"
-[master beb6b91] Add contacts table to database
+[master eb572c0] Add contacts table to database
  3 files changed, 23 insertions(+)
  create mode 100644 database/.gitattributes
- create mode 100644 database/structure/2016-01-03 create_contacts_table.yaml
+ create mode 100644 database/structure/2019-08-06 create_contacts_table.yaml
  create mode 100644 database/structure/head.yaml
 ```
 
@@ -103,7 +103,7 @@ $ xmigra upgrade --production
 -- XMigra Tutorial Upgrade Script
 -- Branch: .#master
 -- Path: ./database
--- Commit: beb6b91d95ec9fd8651f56b27e1afe1252068de8
+-- Commit: eb572c0334fdbf4edaa2bc2b3a1aba8d9e80c1ae
 
 
 BEGIN;
@@ -132,31 +132,32 @@ BEGIN
 
     ======================  SNIP  ======================
 
-CREATE OR REPLACE FUNCTION xmigra_cd481ca3682de1496c62c7e0c508f718() RETURNS VOID AS $$
+CREATE OR REPLACE FUNCTION xmigra_ca7b7e11fbd2f99972d735f9ddd436f5() RETURNS VOID AS $$
 BEGIN
 IF EXISTS (
   SELECT * FROM temp$xmigra_migrations
-  WHERE "MigrationID" = 'zY609VCdISMgyOE3e8UBhA=='
+  WHERE "MigrationID" = '9YA+iJpNEWwUfIKodENlMA=='
   AND "Install"
 ) THEN
-  RAISE NOTICE 'Applying "2016-01-03 create_contacts_table.yaml":';
-  
-  EXECUTE 'CREATE TABLE contacts (
-id SERIAL PRIMARY KEY,
-first_name VARCHAR(50),
-last_name VARCHAR(50),
-street VARCHAR(80),
-street2 VARCHAR(50),
-city VARCHAR(50),
-state VARCHAR(10),
-country VARCHAR(25) DEFAULT ''USA'',
-postal_code VARCHAR(15),
-company VARCHAR(80)
+  RAISE NOTICE 'Applying "2019-08-06 create_contacts_table.yaml":';
+
+  EXECUTE
+'CREATE TABLE contacts (
+  id SERIAL PRIMARY KEY,
+  first_name VARCHAR(50),
+  last_name VARCHAR(50),
+  street VARCHAR(80),
+  street2 VARCHAR(50),
+  city VARCHAR(50),
+  state VARCHAR(10),
+  country VARCHAR(25) DEFAULT ''USA'',
+  postal_code VARCHAR(15),
+  company VARCHAR(80)
 );
 ';
-  
+
   INSERT INTO xmigra.applied ("MigrationID", "Description")
-  VALUES ('zY609VCdISMgyOE3e8UBhA==', 'Add contacts table');
+  VALUES ('9YA+iJpNEWwUfIKodENlMA==', 'Add contacts table');
   
   RAISE NOTICE '    done';
 END IF;
@@ -170,7 +171,7 @@ DROP FUNCTION xmigra_cd481ca3682de1496c62c7e0c508f718();
 COMMIT;
 ```
 
-Success!!!  The script even contains a comment at the beginning with the branch reference and commit hash -- a great way to reference the point in the project history from which this script was generated.
+Success!!!  The script even starts with a comment giving the branch reference and commit hash -- a great way to reference the point in the project history from which this script was generated.
 
 Now, if you're not interested in how this works for Subversion, you can [skip to the end](#moving-on).
 
@@ -261,31 +262,32 @@ BEGIN
 
     ======================  SNIP  ======================
 
-CREATE OR REPLACE FUNCTION xmigra_cd481ca3682de1496c62c7e0c508f718() RETURNS VOID AS $$
+CREATE OR REPLACE FUNCTION xmigra_ca7b7e11fbd2f99972d735f9ddd436f5() RETURNS VOID AS $$
 BEGIN
 IF EXISTS (
   SELECT * FROM temp$xmigra_migrations
-  WHERE "MigrationID" = 'zY609VCdISMgyOE3e8UBhA=='
+  WHERE "MigrationID" = '9YA+iJpNEWwUfIKodENlMA=='
   AND "Install"
 ) THEN
-  RAISE NOTICE 'Applying "2016-01-03 create_contacts_table.yaml":';
-  
-  EXECUTE 'CREATE TABLE contacts (
-id SERIAL PRIMARY KEY,
-first_name VARCHAR(50),
-last_name VARCHAR(50),
-street VARCHAR(80),
-street2 VARCHAR(50),
-city VARCHAR(50),
-state VARCHAR(10),
-country VARCHAR(25) DEFAULT ''USA'',
-postal_code VARCHAR(15),
-company VARCHAR(80)
+  RAISE NOTICE 'Applying "2019-08-06 create_contacts_table.yaml":';
+
+  EXECUTE
+'CREATE TABLE contacts (
+  id SERIAL PRIMARY KEY,
+  first_name VARCHAR(50),
+  last_name VARCHAR(50),
+  street VARCHAR(80),
+  street2 VARCHAR(50),
+  city VARCHAR(50),
+  state VARCHAR(10),
+  country VARCHAR(25) DEFAULT ''USA'',
+  postal_code VARCHAR(15),
+  company VARCHAR(80)
 );
 ';
-  
+
   INSERT INTO xmigra.applied ("MigrationID", "Description")
-  VALUES ('zY609VCdISMgyOE3e8UBhA==', 'Add contacts table');
+  VALUES ('9YA+iJpNEWwUfIKodENlMA==', 'Add contacts table');
   
   RAISE NOTICE '    done';
 END IF;

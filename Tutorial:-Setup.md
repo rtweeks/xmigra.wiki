@@ -57,7 +57,8 @@ This creates a `database.yaml` file in the `tutorial/database` folder, containin
 ```yaml
 ---
 system: PostgreSQL
-script comment: "-- XMigra Tutorial Upgrade Script\n"
+script comment: |
+  -- XMigra Tutorial Upgrade Script
 ```
 
 Just add that to the Git repository and commit:
@@ -65,8 +66,8 @@ Just add that to the Git repository and commit:
 ```console
 $ git add database.yaml
 $ git commit -m "Add XMigra schema setup"
-[master (root-commit) 45e1ba8] Add XMigra schema setup
- 1 file changed, 3 insertions(+)
+[master (root-commit) c1ffba7] Add XMigra schema setup
+ 1 file changed, 4 insertions(+)
  create mode 100644 database/database.yaml
 ```
 

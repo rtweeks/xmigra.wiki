@@ -12,10 +12,10 @@ In that case, what you need is a way to back those changes out.  This isn't a ca
 
 For each migration `.yaml` file you have in your `structure` subdirectory, you can optionally provide a `.sql` file with the same base name (e.g. `2016-01-03 create_contacts_table.sql` for `2016-01-03 create_contacts_table.yaml`) in the `rollback` subdirectory.  XMigra isn't super picky about these files -- unlike migrations, you are allowed to add, change, or delete these files at any point.  Each `.sql` file should provide the SQL commands to roll back the corresponding migration file.  Also, you don't _have_ to provide a rollback for each migration, but you won't be able to roll back the most recent migration lacking a rollback or any migration before that.
 
-Let's add `rollback/2016-01-03 create_contacts_table.sql` with these contents:
+Let's add `rollback/2019-08-06 create_contacts_table.sql` with these contents:
 
 ```SQL
--- rollback/2016-01-03 create_contacts_table.sql
+-- rollback/2019-08-06 create_contacts_table.sql
 DROP TABLE contacts;
 ```
 
@@ -32,18 +32,17 @@ $ xmigra reversions
 -- able to update the database schema.
 
 -- The query:
--- 
+--
 --     SELECT * FROM xmigra.last_applied_migrations ORDER BY "RevertOrder";
--- 
+--
 -- lists the migrations applied by the last upgrade script run against this
 -- database.
 
 ========================================
--- REVERT Add contacts table (2016-01-03 create_contacts_table.yaml):
+-- REVERT Add contacts table (2019-08-06 create_contacts_table.yaml):
 
 DROP TABLE contacts;
-
-DELETE FROM xmigra.applied WHERE "MigrationID" = 'zY609VCdISMgyOE3e8UBhA==';
+DELETE FROM xmigra.applied WHERE "MigrationID" = '9YA+iJpNEWwUfIKodENlMA==';
 ```
 
 ## How Far Do I Go?

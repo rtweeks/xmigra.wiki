@@ -22,13 +22,14 @@ There are several ways to specify a handler other than the default "warn on stan
 
 ## The Second Migration
 
-Our new migration file looks mostly like:
+Our new migration file looks like:
 
 ```yaml
-# structure/2016-02-06 create_conversation_notes_table.yaml
+# structure/2019-08-07 create_conversation_notes_table.yaml
 ---
-starting from: 2016-01-03 create_contacts_table
-sql: "<<<<< INSERT SQL HERE >>>>>\n"
+starting from: 2019-08-06 create_contacts_table
+sql: |
+  <<<<< INSERT SQL HERE >>>>>
 description: "<<<<< DESCRIPTION OF MIGRATION >>>>>"
 changes:
 - "<<<<< WHAT THIS MIGRATION CHANGES >>>>>"
@@ -37,9 +38,9 @@ changes:
 This really isn't different from our [[first migration that created the contacts table|Tutorial: Create a Table]], except that the `starting from` lists our previous migration instead of `empty database`.  If you are following along on your own, the date in the `starting from` field will be different because it will be the date you created the first migration file (as will be the date included in that migration file's name).  Let's fill in the placeholders to make it:
 
 ```yaml
-# structure/2016-02-06 create_conversation_notes_table.yaml
+# structure/2019-08-07 create_conversation_notes_table.yaml
 ---
-starting from: 2016-01-03 create_contacts_table
+starting from: 2019-08-06 create_contacts_table
 sql: |
   CREATE TABLE conversation_notes (
     id BIGSERIAL PRIMARY KEY,

@@ -25,7 +25,7 @@ Now, we'll generate a migration to implement this change:
 ```console
 $ EDITOR=cat xmigra impdecl structure/declarative/orders.yaml
 ---
-starting from: 2016-02-11 conversation_notes-SP6JJ2CX7UTR.decl
+starting from: 2019-08-07 conversation_notes-SP6JJ2CX7UTR.decl
 does: revision
 of object: orders
 to realize: "/MiVyLaPeGlS8+gvgQOMXw=="
@@ -83,9 +83,9 @@ $ xmigra new add_shipping_address_to_orders
 and put the following in the new migration:
 
 ```yaml
-# structure/2016-02-13 add_shipping_address_to_orders.yaml
+# structure/2019-08-07 add_shipping_address_to_orders.yaml
 ---
-starting from: 2016-02-12 orders-EZCPTW7EVV3S.decl
+starting from: 2019-08-07 orders-2HTFT2GFOQEF.decl
 sql: |
   ALTER TABLE orders ADD COLUMN shipping_address text;
 description: Add shipping to orders
@@ -168,7 +168,7 @@ and generating the "implementing migration":
 ```console
 $ EDITOR=cat xmigra impdecl structure/declarative/orders.yaml
 ---
-starting from: 2016-02-13 add_shipping_address_to_orders
+starting from: 2019-08-07 add_shipping_address_to_orders
 does: revision
 of object: orders
 to realize: AG3YKyEkasKdVbXawWN53Q==
@@ -205,6 +205,8 @@ We want to set the `sql` section to an empty string (because Edwin already made 
 
 That will fix up the state of the orders declarative, and we can commit our changes.  If we were statically checking the database access code against the declarative files, Edwin would have had a much harder time getting us into this mess.
 
+Don't forget to commit this to your repository.
+
 ## Filing a Table in the Bit Bucket
 
 When you are done with a table, you can implement its deletion from the system by deleting the declarative and creating an implementing migration.  We've been told that keeping orders in the database is just not useful (hah!), so let's drop that table.  To keep tab-completion working on your command line, I recommend issuing the commands on a single line:
@@ -212,7 +214,7 @@ When you are done with a table, you can implement its deletion from the system b
 ```console
 $ rm structure/declarative/orders.yaml && xmigra impdecl structure/declarative/orders.yaml
 ---
-starting from: 2016-02-13 orders-HYGJBYPUUSEG.decl
+starting from: 2019-08-07 orders-TCDRLDRJ73EA.decl
 does: destruction
 of object: orders
 to realize: DELETED

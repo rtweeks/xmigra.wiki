@@ -25,8 +25,8 @@ index 8b4c7c3..2f43c98 100644
 +    company,
 +    phone,
 +    email,
-     COALESCE(first_name + ' ', '') + last_name as full_name,
-     COALESCE(last_name + first_name, last_name, company) as sort_key
+     COALESCE(first_name || ' ', '') || last_name as full_name,
+     COALESCE(last_name || first_name, last_name, company) as sort_key
    FROM contacts;
 ```
 

@@ -14,7 +14,7 @@ CREATE VIEW company_contacts
 AS SELECT
   c.id,
   c.company,
-  COALESCE(c.first_name + ' ', '') + c.last_name as full_name,
+  COALESCE(c.first_name || ' ', '') || c.last_name as full_name,
   c.phone,
   c.email,
   COUNT(n.*) AS note_count
@@ -24,7 +24,7 @@ JOIN conversation_notes n
 WHERE company IS NOT NULL
 AND last_name IS NOT NULL
 AND phone IS NOT NULL
-GROUP BY c.id, c.company, full_name, c.phone;
+GROUP BY c.id, c.company, full_name, c.phone, c.email;
 ```
 
 Although this is a minor tool in the toolkit, it applies several aspects of the environment to the `.yaml` file: extracting the `sql` section, looking up the filename metavariable in the `database.yaml` (if defined), and substituting occurrences of the filename metavariable in the SQL.  While not all of these will be critical for every XMigra project, application of all of these (plus any modifications in the future, or any changes applied by plugins) makes any "plumbing" incorporating this functionality more reliable in the long run.

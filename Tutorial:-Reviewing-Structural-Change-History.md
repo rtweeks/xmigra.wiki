@@ -12,7 +12,7 @@ Let's look at the code for constructing the `contact_tags` table:
 
 ```console
 $ xmigra history contact_tags
--- 2017-02-27 contact_tags-SP6JJ2CX7UTR.decl.yaml
+-- 2019-08-09 contact_tags-SP6JJ2CX7UTR.decl.yaml
 CREATE TABLE contact_tags (
   contact_id INTEGER NOT NULL,
   tag VARCHAR(40) NOT NULL,
@@ -32,7 +32,7 @@ Let's try something a little more complicated:
 
 ```console
 $ xmigra history orders
--- 2016-02-11 orders-SP6JJ2CX7UTR.decl.yaml
+-- 2019-08-07 orders-SP6JJ2CX7UTR.decl.yaml
 CREATE TABLE orders (
   id SERIAL,
   contact_id integer NOT NULL,
@@ -42,17 +42,17 @@ CREATE TABLE orders (
   CONSTRAINT FK_orders_to_contacts FOREIGN KEY (contact_id)
     REFERENCES contacts (id)
 );
--- 2016-02-12 orders-EZCPTW7EVV3S.decl.yaml
+-- 2019-08-07 orders-2HTFT2GFOQEF.decl.yaml
 ALTER TABLE orders ADD COLUMN placed date NOT NULL;
 
--- 2016-02-13 add_shipping_address_to_orders.yaml
+-- 2019-08-07 add_shipping_address_to_orders.yaml
 ALTER TABLE orders ADD COLUMN shipping_address text;
 
--- 2016-02-13 orders-HYGJBYPUUSEG.decl.yaml
+-- 2019-08-07 orders-TCDRLDRJ73EA.decl.yaml
 
--- 2016-02-13 orders-ZYBZ4UGLGDJH.decl.yaml
+-- 2019-08-07 orders-VKBY6Q764SLE.decl.yaml
 DROP TABLE orders;
--- 2017-02-26 orders-WKSH47ZS63OH.decl.yaml
+-- 2019-08-09 orders-66YACG5RTXDG.decl.yaml
 CREATE TABLE orders (
   id SERIAL,
   contact_id integer NOT NULL,
@@ -94,7 +94,7 @@ This does not, of course, produce any output -- there still aren't any migration
 
 ```console
 $ xmigra history contacts contact_tags
--- 2016-01-03 create_contacts_table.yaml
+-- 2019-08-06 create_contacts_table.yaml
 CREATE TABLE contacts (
   id SERIAL PRIMARY KEY,
   first_name VARCHAR(50),
@@ -108,12 +108,12 @@ CREATE TABLE contacts (
   company VARCHAR(80)
 );
 
--- 2016-02-07 add_phone_and_email_to_contacts.yaml
-ALTER TABLE contacts ADD
-  phone VARCHAR(15),
-  email VARCHAR(60);
+-- 2019-08-07 add_phone_and_email_to_contacts.yaml
+ALTER TABLE contacts
+  ADD phone VARCHAR(15),
+  ADD email VARCHAR(60);
 
--- 2017-02-27 contact_tags-Q4BJU65OTDQC.decl.yaml
+-- 2019-08-09 contact_tags-SP6JJ2CX7UTR.decl.yaml
 CREATE TABLE contact_tags (
   contact_id INTEGER NOT NULL,
   tag VARCHAR(40) NOT NULL,
@@ -133,7 +133,7 @@ One convenient aspect of this is how we can see that `contact_tags` is created _
 
 ```console
 $ xmigra history --by=substring contact
--- 2016-01-03 create_contacts_table.yaml
+-- 2019-08-06 create_contacts_table.yaml
 CREATE TABLE contacts (
   id SERIAL PRIMARY KEY,
   first_name VARCHAR(50),
@@ -147,12 +147,12 @@ CREATE TABLE contacts (
   company VARCHAR(80)
 );
 
--- 2016-02-07 add_phone_and_email_to_contacts.yaml
-ALTER TABLE contacts ADD
-  phone VARCHAR(15),
-  email VARCHAR(60);
+-- 2019-08-07 add_phone_and_email_to_contacts.yaml
+ALTER TABLE contacts
+  ADD phone VARCHAR(15),
+  ADD email VARCHAR(60);
 
--- 2017-02-27 contact_tags-SP6JJ2CX7UTR.decl.yaml
+-- 2019-08-09 contact_tags-SP6JJ2CX7UTR.decl.yaml
 CREATE TABLE contact_tags (
   contact_id INTEGER NOT NULL,
   tag VARCHAR(40) NOT NULL,
@@ -172,7 +172,7 @@ If we _really_ want to see everything related to the string _contact_, we'll nee
 
 ```console
 $ xmigra history --by=substring --match=sql contact
--- 2016-01-03 create_contacts_table.yaml
+-- 2019-08-06 create_contacts_table.yaml
 CREATE TABLE contacts (
   id SERIAL PRIMARY KEY,
   first_name VARCHAR(50),
@@ -186,7 +186,7 @@ CREATE TABLE contacts (
   company VARCHAR(80)
 );
 
--- 2016-02-06 create_conversation_notes_table.yaml
+-- 2019-08-07 create_conversation_notes_table.yaml
 CREATE TABLE conversation_notes (
   id BIGSERIAL PRIMARY KEY,
   contact_id INTEGER NOT NULL
@@ -197,12 +197,12 @@ CREATE TABLE conversation_notes (
   content text NOT NULL
 );
 
--- 2016-02-07 add_phone_and_email_to_contacts.yaml
-ALTER TABLE contacts ADD
-  phone VARCHAR(15),
-  email VARCHAR(60);
+-- 2019-08-07 add_phone_and_email_to_contacts.yaml
+ALTER TABLE contacts
+  ADD phone VARCHAR(15),
+  ADD email VARCHAR(60);
 
--- 2016-02-11 orders-SP6JJ2CX7UTR.decl.yaml
+-- 2019-08-07 orders-SP6JJ2CX7UTR.decl.yaml
 CREATE TABLE orders (
   id SERIAL,
   contact_id integer NOT NULL,
@@ -212,7 +212,7 @@ CREATE TABLE orders (
   CONSTRAINT FK_orders_to_contacts FOREIGN KEY (contact_id)
     REFERENCES contacts (id)
 );
--- 2017-02-26 orders-WKSH47ZS63OH.decl.yaml
+-- 2019-08-09 orders-66YACG5RTXDG.decl.yaml
 CREATE TABLE orders (
   id SERIAL,
   contact_id integer NOT NULL,
@@ -224,7 +224,7 @@ CREATE TABLE orders (
   CONSTRAINT FK_orders_to_contacts FOREIGN KEY (contact_id)
     REFERENCES contacts (id)
 );
--- 2017-02-27 contact_tags-SP6JJ2CX7UTR.decl.yaml
+-- 2019-08-09 contact_tags-SP6JJ2CX7UTR.decl.yaml
 CREATE TABLE contact_tags (
   contact_id INTEGER NOT NULL,
   tag VARCHAR(40) NOT NULL,
@@ -244,7 +244,7 @@ Why limit ourselves to exact match or substring?  What if we have complicated pa
 
 ```console
 $ xmigra history --match=sql --by=regexp '(?i)fk_\w+'
--- 2016-02-06 create_conversation_notes_table.yaml
+-- 2019-08-07 create_conversation_notes_table.yaml
 CREATE TABLE conversation_notes (
   id BIGSERIAL PRIMARY KEY,
   contact_id INTEGER NOT NULL
@@ -255,7 +255,7 @@ CREATE TABLE conversation_notes (
   content text NOT NULL
 );
 
--- 2016-02-11 orders-SP6JJ2CX7UTR.decl.yaml
+-- 2019-08-07 orders-SP6JJ2CX7UTR.decl.yaml
 CREATE TABLE orders (
   id SERIAL,
   contact_id integer NOT NULL,
@@ -265,7 +265,7 @@ CREATE TABLE orders (
   CONSTRAINT FK_orders_to_contacts FOREIGN KEY (contact_id)
     REFERENCES contacts (id)
 );
--- 2017-02-26 orders-WKSH47ZS63OH.decl.yaml
+-- 2019-08-09 orders-66YACG5RTXDG.decl.yaml
 CREATE TABLE orders (
   id SERIAL,
   contact_id integer NOT NULL,
@@ -277,7 +277,7 @@ CREATE TABLE orders (
   CONSTRAINT FK_orders_to_contacts FOREIGN KEY (contact_id)
     REFERENCES contacts (id)
 );
--- 2017-02-27 contact_tags-SP6JJ2CX7UTR.decl.yaml
+-- 2019-08-09 contact_tags-SP6JJ2CX7UTR.decl.yaml
 CREATE TABLE contact_tags (
   contact_id INTEGER NOT NULL,
   tag VARCHAR(40) NOT NULL,

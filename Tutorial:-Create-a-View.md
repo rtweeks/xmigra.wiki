@@ -32,8 +32,8 @@ Let's change the SQL to be (remember, it has to be indented in the `.yaml` file 
 CREATE VIEW [{filename}]
 AS SELECT
   *,
-  COALESCE(first_name + ' ', '') + last_name as full_name,
-  COALESCE(last_name + first_name, last_name, company) as sort_key
+  COALESCE(first_name || ' ', '') || last_name as full_name,
+  COALESCE(last_name || first_name, last_name, company) as sort_key
 FROM contacts;
 ```
 

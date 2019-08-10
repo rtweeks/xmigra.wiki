@@ -19,16 +19,12 @@ Because the version control system remembers the declarative structure of the `o
 ```console
 $ git fetch
 $ git checkout -b feature/CM-19 origin/master
-$ git log -n1 -- structure/declarative/orders.yaml
-commit f846c4ee8296bec41e5e3f622c6fb9a7e49d6cf1
-Author: Richard Weeks <rtweeks21@gmail.com>
-Date:   Sat Feb 13 09:45:36 2016 -0800
-
-    Drop orders table
-$ git checkout f846c4ee82^ -- structure/declarative/orders.yaml
+$ git checkout \
+    $(git log -n1 --pretty=format:%H -- structure/declarative/orders.yaml)^ \
+    -- structure/declarative/orders.yaml
 $ EDITOR=cat xmigra impdecl structure/declarative/orders.yaml
 ---
-starting from: 2016-02-22 create_security_roles
+starting from: 2019-08-07 create_security_roles
 does: creation
 of object: orders
 to realize: AG3YKyEkasKdVbXawWN53Q==
@@ -88,7 +84,7 @@ description: Declarative creation of orders
 Of course, as usual, the implementing migration has an _implementation qualification_, so the team removes that and is ready to add, commit, and send a PR.
 
 ```console
-$ patch -p1 "structure/2017-02-26 orders-WKSH47ZS63OH.decl.yaml" <<END_OF_PATCH
+$ patch -p1 "structure/2019-08-09 orders-66YACG5RTXDG.decl.yaml" <<END_OF_PATCH
 --- a/structure/2017-02-26 orders-WKSH47ZS63OH.decl.yaml
 +++ b/structure/2017-02-26 orders-WKSH47ZS63OH.decl.yaml
 @@ -52,5 +52,4 @@ sql: |-
@@ -99,7 +95,7 @@ $ patch -p1 "structure/2017-02-26 orders-WKSH47ZS63OH.decl.yaml" <<END_OF_PATCH
 -description: Declarative creation of orders
 +description: Declarative re-creation of orders
 END_OF_PATCH
-$ git add structure/head.yaml "structure/2017-02-26 orders-WKSH47ZS63OH.decl.yaml"
+$ git add structure/head.yaml "structure/2019-08-09 orders-66YACG5RTXDG.decl.yaml"
 $ git commit -m "CM-19: Re-introduce the orders table"
 $ git push -u origin HEAD
 $ hub pull-request -m "[CM-19] Re-introduce the orders table" -b master
@@ -139,7 +135,7 @@ constraints:
 END_OF_YAML
 $ EDITOR=cat xmigra impdecl structure/declarative/contact_tags.yaml
 ---
-starting from: 2016-02-22 create_security_roles
+starting from: 2019-08-07 create_security_roles
 does: creation
 of object: contact_tags
 to realize: GT5RpN1MF4HFFDiygjrIYA==
@@ -176,9 +172,9 @@ sql: |-
   );
 implementation qualification: suggested command sequence
 description: Declarative creation of contact_tags
-$ patch -p1 "structure/2017-02-27 contact_tags-SP6JJ2CX7UTR.decl.yaml" <<END_OF_PATCH
---- a/structure/2017-02-27 contact_tags-SP6JJ2CX7UTR.decl.yaml
-+++ b/structure/2017-02-27 contact_tags-SP6JJ2CX7UTR.decl.yaml
+$ patch -p1 "structure/2019-08-09 contact_tags-SP6JJ2CX7UTR.decl.yaml" <<END_OF_PATCH
+--- a/structure/2019-08-09 contact_tags-SP6JJ2CX7UTR.decl.yaml
++++ b/structure/2019-08-09 contact_tags-SP6JJ2CX7UTR.decl.yaml
 @@ -34,5 +34,4 @@ sql: |-
        ON UPDATE CASCADE
        ON DELETE CASCADE
@@ -188,11 +184,11 @@ $ patch -p1 "structure/2017-02-27 contact_tags-SP6JJ2CX7UTR.decl.yaml" <<END_OF_
 END_OF_PATCH
 $ git add structure/declarative/contact_tags.yaml \
   structure/head.yaml \
-  "structure/2017-02-27 contact_tags-SP6JJ2CX7UTR.decl.yaml"
+  "structure/2019-08-09 contact_tags-SP6JJ2CX7UTR.decl.yaml"
 $ git commit -m "CM-20: Add contact_tags table"
-[feature/CM-20 515011a] CM-20: Add contact_tags table
+[feature/CM-20 3f0bb04] CM-20: Add contact_tags table
  3 files changed, 58 insertions(+), 1 deletion(-)
- create mode 100644 database/structure/2017-02-27 contact_tags-SP6JJ2CX7UTR.decl.yaml
+ create mode 100644 database/structure/2019-08-09 contact_tags-SP6JJ2CX7UTR.decl.yaml
  create mode 100644 database/structure/declarative/contact_tags.yaml
 ```
 
@@ -210,14 +206,12 @@ $ patch -p1 <<END_OF_PATCH
 @@ -1,4 +1,4 @@
  ---
  sql: |
--  CREATE INDEX [{filename}]
+   CREATE INDEX contact_tags_tags
 -  ON <<<table>>> (<<<columns>>>);
-+  CREATE INDEX contact_tags_tags
-+  ON contact_tags (tag);
-END_OF_PATCH
++  ON contact_tags (tag);END_OF_PATCH
 $ git add indexes/contact_tags_tags.yaml
 $ git commit -m "CM-20: Add index on tag value"
-[feature/CM-20 1ff9ade] CM-20: Add index on tag value
+[feature/CM-20 da5cbb3] CM-20: Add index on tag value
  1 file changed, 4 insertions(+)
  create mode 100644 database/indexes/contact_tags_tags.yaml
 ```
@@ -241,11 +235,11 @@ $ git checkout master
 Switched to branch 'master'
 $ git merge --no-ff feature/CM-19 -m "Merge branch 'feature/CM-19'"
 Merge made by the 'recursive' strategy.
- .../2017-02-26 orders-WKSH47ZS63OH.decl.yaml       | 55 ++++++++++++++++++++++
- database/structure/declarative/orders.yaml         | 30 ++++++++++++
- database/structure/head.yaml                       |  2 +-
+ database/structure/2019-08-09 orders-66YACG5RTXDG.decl.yaml | 55 +++++++++++++++++++++++++++++++++++++++++++++++++
+ database/structure/declarative/orders.yaml                  | 30 +++++++++++++++++++++++++++
+ database/structure/head.yaml                                |  2 +-
  3 files changed, 86 insertions(+), 1 deletion(-)
- create mode 100644 database/structure/2017-02-26 orders-WKSH47ZS63OH.decl.yaml
+ create mode 100644 database/structure/2019-08-09 orders-66YACG5RTXDG.decl.yaml
  create mode 100644 database/structure/declarative/orders.yaml
 $ git push
 ```
@@ -292,16 +286,17 @@ $ git status
 On branch feature/CM-20
 You have unmerged paths.
   (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
 
 Changes to be committed:
 
-        new file:   structure/2017-02-26 orders-WKSH47ZS63OH.decl.yaml
-        new file:   structure/declarative/orders.yaml
+	new file:   structure/2019-08-09 orders-66YACG5RTXDG.decl.yaml
+	new file:   structure/declarative/orders.yaml
 
 Unmerged paths:
   (use "git add <file>..." to mark resolution)
 
-        both modified:   structure/head.yaml
+	both modified:   structure/head.yaml
 
 $ xmigra unbranch
 $ git status
@@ -311,17 +306,18 @@ All conflicts fixed but you are still merging.
 
 Changes to be committed:
 
-        new file:   structure/2017-02-26 orders-WKSH47ZS63OH.decl.yaml
-        new file:   structure/declarative/orders.yaml
+	new file:   structure/2019-08-09 orders-66YACG5RTXDG.decl.yaml
+	new file:   structure/declarative/orders.yaml
 
 Changes not staged for commit:
   (use "git add <file>..." to update what will be committed)
   (use "git checkout -- <file>..." to discard changes in working directory)
 
-        modified:   structure/2017-02-27 contact_tags-SP6JJ2CX7UTR.decl.yaml
+	modified:   structure/2019-08-09 contact_tags-SP6JJ2CX7UTR.decl.yaml
 
-$ git add structure/2017-02-27\ contact_tags-SP6JJ2CX7UTR.decl.yaml
+$ git add structure/2019-08-09\ contact_tags-SP6JJ2CX7UTR.decl.yaml
 $ git commit -m "CM-20: Accepted upstream database changes"
+[feature/CM-20 971a72a] CM-20: Accepted upstream database changes
 $ git push
 ```
 
@@ -332,15 +328,14 @@ $ git checkout master
 Switched to branch 'master'
 $ git merge --no-ff feature/CM-20 -m "Merge branch 'feature/CM-20'"
 Merge made by the 'recursive' strategy.
- database/indexes/contact_tags_tags.yaml            |  4 +++
- .../2017-02-27 contact_tags-SP6JJ2CX7UTR.decl.yaml | 37 ++++++++++++++++++++++
- database/structure/declarative/contact_tags.yaml   | 20 ++++++++++++
- database/structure/head.yaml                       |  2 +-
+ database/indexes/contact_tags_tags.yaml                           |  4 ++++
+ database/structure/2019-08-09 contact_tags-SP6JJ2CX7UTR.decl.yaml | 37 +++++++++++++++++++++++++++++++++++++
+ database/structure/declarative/contact_tags.yaml                  | 20 ++++++++++++++++++++
+ database/structure/head.yaml                                      |  2 +-
  4 files changed, 62 insertions(+), 1 deletion(-)
  create mode 100644 database/indexes/contact_tags_tags.yaml
- create mode 100644 database/structure/2017-02-27 contact_tags-SP6JJ2CX7UTR.decl.yaml
- create mode 100644 database/structure/declarative/contact_tags.yaml
-$ git push
+ create mode 100644 database/structure/2019-08-09 contact_tags-SP6JJ2CX7UTR.decl.yaml
+ create mode 100644 database/structure/declarative/contact_tags.yaml$ git push
 ```
 
 Success!  Both changes to the database schema have been merged together and resolved into fully-ordered chain.
@@ -353,7 +348,7 @@ Success!  Both changes to the database schema have been merged together and reso
 The actual changes in the working tree and index effected by `xmigra unbranch` are:
 
 1. `structure/head.yaml` is reverted to the contents in `HEAD` (that is, the conflict is resolved by removing the changes from the merge on this file).
-1. The `starting from` value in `structure/2017-02-27 contact_tags-SP6JJ2CX7UTR.decl.yaml` is revised to reference the latest change merged in (the value from the merged in `structure/head.yaml` that conflicted with the one on the current branch).
+1. The `starting from` value in `structure/2019-08-09 contact_tags-SP6JJ2CX7UTR.decl.yaml` is revised to reference the latest change merged in (the value from the merged in `structure/head.yaml` that conflicted with the one on the current branch).
 
 
 ## The Magic Happening Behind the Curtain (Subversion)

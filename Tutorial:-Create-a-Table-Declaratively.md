@@ -175,12 +175,12 @@ Declaratives without migration implementing current state:
 The 'xmigra impdecl' command may help resolve this error.
 ```
 
-Ahhhh, nuts.  Not quite magic, but it does suggest how to proceed: let's try `xmigra impdecl structure/declarative/orders.yaml` (and if `VISUAL` or `EDITOR` is set, the new file -- `strcuture/2016-02-11 orders-SP6JJ2CX7UTR.decl.yaml` when I run it -- will be opened in your specified editor):
+Ahhhh, nuts.  Not quite magic, but it does suggest how to proceed: let's try `xmigra impdecl structure/declarative/orders.yaml` (and if `VISUAL` or `EDITOR` is set, the new file -- `strcuture/2019-08-07 orders-SP6JJ2CX7UTR.decl.yaml` when I run it -- will be opened in your specified editor):
 
 ```yaml
-# strcuture/2016-02-11 orders-SP6JJ2CX7UTR.decl.yaml
+# strcuture/2019-08-07 orders-SP6JJ2CX7UTR.decl.yaml
 ---
-starting from: 2016-02-07 add_phone_and_email_to_contacts
+starting from: 2019-08-07 add_phone_and_email_to_contacts
 does: creation
 of object: orders
 to realize: gHcmSJfSPMPCAnuHNK0pug==
@@ -238,14 +238,15 @@ Oooph.  Why does it say the implementation is questionable?  The truth is that X
 ```sql
 ---------- SNIP ----------
 
-  EXECUTE 'CREATE TABLE orders (
-id SERIAL,
-contact_id integer NOT NULL,
-total decimal(16, 4),
-details text CONSTRAINT DF_details DEFAULT '''' NOT NULL,
-CONSTRAINT PK_orders PRIMARY KEY (id),
-CONSTRAINT FK_orders_to_contacts FOREIGN KEY (contact_id)
-REFERENCES contacts (id)
+  EXECUTE
+'CREATE TABLE orders (
+  id SERIAL,
+  contact_id integer NOT NULL,
+  total decimal(16, 4),
+  details text CONSTRAINT DF_details DEFAULT '''' NOT NULL,
+  CONSTRAINT PK_orders PRIMARY KEY (id),
+  CONSTRAINT FK_orders_to_contacts FOREIGN KEY (contact_id)
+    REFERENCES contacts (id)
 );';
 
 ---------- SNIP ----------
@@ -312,6 +313,8 @@ Ok, so you (or I) made a mistake in the declarative file and the implementing mi
 * Fix your declarative file.
 
 The rule of XMigra's declarative support is, "If something goes wrong while trying to work out the suggested SQL, create the migration and include a comment on what went wrong but let the user figure it out."
+
+When issue #21 is resolved, XMigra will offer a command line solution to remove the implementing migration and rever the `structure/head.yaml` file.
 
 ## Moving On
 

@@ -39,7 +39,7 @@ They check their change in, publish it, and open a pull request for another deve
 ```console
 $ git add indexes/contact_tags_tags.yaml
 $ git commit -m "CM-21: Reverse order of index on tags of contact_tags"
-[feature/CM-21 495219c] CM-21: Reverse order of index on tags of contact_tags
+[feature/CM-21 fa33ea8] CM-21: Reverse order of index on tags of contact_tags
  1 file changed, 1 insertion(+), 1 deletion(-)
 $ git push -u origin HEAD
 $ hub pull-request -m "[CM-21] Reverse order of tags index on contact_tags" -b master
@@ -74,7 +74,7 @@ Just like Rachel's team, they check their change in, publish it, and open a pull
 ```console
 $ git add indexes/contact_tags_tags.yaml
 $ git commit -m "CM-22: Set FILLFACTOR of index on tags of contact_tags"
-[feature/CM-22 d6614d3] CM-22: Set FILLFACTOR of index on tags of contact_tags
+[feature/CM-22 3ba2efd] CM-22: Set FILLFACTOR of index on tags of contact_tags
  1 file changed, 1 insertion(+), 1 deletion(-)
 $ git push -u origin HEAD
 $ hub pull-request -m "[CM-22] Set FILLFACTOR of tags index on contact_tags" -b master
@@ -131,11 +131,18 @@ Next, they test the result on their database, then commit:
 ```console
 $ git add indexes/contact_tags_tags.yaml
 $ git commit --no-edit
-[feature/CM-22 007f7d7] Merge branch 'master' into feature/CM-22
+[feature/CM-22 3c1494e] Merge branch 'master' into feature/CM-22
 $ git push
 ```
 
 The pull request is now accepted, completing both tasks.
+
+```console
+$ git merge --no-ff feature/CM-22 -m "Merge branch 'feature/CM-22'"
+Merge made by the 'recursive' strategy.
+ database/indexes/contact_tags_tags.yaml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+```
 
 
 ## What Happens With the Index?

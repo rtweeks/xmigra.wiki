@@ -13,13 +13,13 @@ $ xmigra new add_phone_and_email_to_contacts
 and change the new `.yaml` file to contain (leaving the `starting from` alone -- it needs to reference the previous migration _you_ created, which may have a different date):
 
 ```yaml
-# structure/2016-02-07 add_phone_and_email_to_contacts.yaml
+# structure/2019-08-07 add_phone_and_email_to_contacts.yaml
 ---
-starting from: 2016-02-06 create_conversation_notes_table
+starting from: 2019-08-07 create_conversation_notes_table
 sql: |
-  ALTER TABLE contacts ADD
-    phone VARCHAR(15),
-    email VARCHAR(60);
+  ALTER TABLE contacts
+    ADD phone VARCHAR(15),
+    ADD email VARCHAR(60);
 description: "Add phone and email to contacts table"
 changes:
 - public
@@ -35,7 +35,7 @@ XMigra has a tool to help with this.  In each of the migration files affecting t
 
 ```console
 $ xmigra history contacts
--- 2016-01-03 create_contacts_table.yaml
+-- 2019-08-06 create_contacts_table.yaml
 CREATE TABLE contacts (
   id SERIAL PRIMARY KEY,
   first_name VARCHAR(50),
@@ -49,10 +49,10 @@ CREATE TABLE contacts (
   company VARCHAR(80)
 );
 
--- 2016-02-07 add_phone_and_email_to_contacts.yaml
-ALTER TABLE contacts ADD
-  phone VARCHAR(15),
-  email VARCHAR(60);
+-- 2019-08-07 add_phone_and_email_to_contacts.yaml
+ALTER TABLE contacts
+  ADD phone VARCHAR(15),
+  ADD email VARCHAR(60);
 ```
 
 This teaches us a couple best practices: 

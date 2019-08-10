@@ -22,7 +22,7 @@ XMigra uses the YAML data representation language heavily, mostly for the litera
 
 ### SQL
 
-At the moment, the generated migration skeleton is one of the rough edges of the XMigra tool.  Ideally, the `sql` key in this skeleton would come with a literal block value and look like:
+We need to put the SQL for our change into the generated skeleton where it says:
 
 ```
 sql: |
@@ -78,7 +78,7 @@ Although XMigra did not open this file in the editor, it did generate it with th
 
 ```yaml
 ---
-latest change: 2016-01-03 create_contacts_table
+latest change: 2019-08-06 create_contacts_table
 ```
 
 This indicates that our migration is the most recent migration included in the migration chain.  Use of `xmigra new` (or `xmigra new --migration`) keeps this file pointed at the most recent migration.  Of course, if this is modified in separate branches, a conflict will occur when the changes are merged together -- but this is a feature and not a bug, and XMigra provides [[assistance for resolving the condition|Tutorial: Changes in the "structure" Directory (Branched)]].
@@ -271,13 +271,13 @@ CREATE TEMP TABLE temp$xmigra_migrations (
   "Install"                  boolean DEFAULT FALSE NOT NULL
 ) ON COMMIT DROP;
 INSERT INTO temp$xmigra_migrations ("MigrationID", "ApplicationOrder", "Description")
-VALUES ('zY609VCdISMgyOE3e8UBhA==', 1, 'Add contacts table');
+VALUES ('9YA+iJpNEWwUfIKodENlMA==', 1, 'Add contacts table');
 
 CREATE TEMP TABLE temp$xmigra_updated_indexes (
   "IndexID"    varchar(80) PRIMARY KEY
 ) ON COMMIT DROP;
 
-CREATE OR REPLACE FUNCTION xmigra_8ec59513177251e855444533e8b8a134() RETURNS VOID AS $$
+CREATE OR REPLACE FUNCTION xmigra_8a9f643b40d84659adb25ac0c2d4fdc2() RETURNS VOID AS $$
 DECLARE
 VersionBridge INT;
 BEGIN
@@ -287,7 +287,7 @@ RAISE NOTICE 'Checking preceding migrations:';
 
 IF NOT (EXISTS (
 SELECT * FROM xmigra.branch_upgrade
-WHERE "Next" = '4+IYUpGa6LzVwf96t5kAbw=='
+WHERE "Next" = 'lmOcQH92JESekMSAzSYleQ=='
 LIMIT 1
 ))
 THEN
@@ -313,16 +313,16 @@ RAISE NOTICE '    done';
 END;
 $$ LANGUAGE plpgsql;
 
-SELECT xmigra_8ec59513177251e855444533e8b8a134();
-DROP FUNCTION xmigra_8ec59513177251e855444533e8b8a134();
+SELECT xmigra_8a9f643b40d84659adb25ac0c2d4fdc2();
+DROP FUNCTION xmigra_8a9f643b40d84659adb25ac0c2d4fdc2();
 
-CREATE OR REPLACE FUNCTION xmigra_c03c4b691d0d51a79515f30ec45172d9() RETURNS VOID AS $$
+CREATE OR REPLACE FUNCTION xmigra_0f2516503fdc1be695ce7f2ff17dff93() RETURNS VOID AS $$
 DECLARE
 VersionBridge INT;
 BEGIN
 IF NOT (EXISTS (
 SELECT * FROM xmigra.branch_upgrade
-WHERE "Next" = '4+IYUpGa6LzVwf96t5kAbw=='
+WHERE "Next" = 'lmOcQH92JESekMSAzSYleQ=='
 LIMIT 1
 ))
 THEN
@@ -357,10 +357,10 @@ END IF;
 END;
 $$ LANGUAGE plpgsql;
 
-SELECT xmigra_c03c4b691d0d51a79515f30ec45172d9();
-DROP FUNCTION xmigra_c03c4b691d0d51a79515f30ec45172d9();
+SELECT xmigra_0f2516503fdc1be695ce7f2ff17dff93();
+DROP FUNCTION xmigra_0f2516503fdc1be695ce7f2ff17dff93();
 
-CREATE OR REPLACE FUNCTION xmigra_62b925090d8fb362c2f40545b3500d5e() RETURNS VOID AS $$
+CREATE OR REPLACE FUNCTION xmigra_383ae4c18a35e7c13c31a7592d76a185() RETURNS VOID AS $$
 DECLARE
 VersionBridge INT;
 BEGIN
@@ -368,7 +368,7 @@ RAISE NOTICE 'Selecting migrations to apply:';
 
 IF (EXISTS (
 SELECT * FROM xmigra.branch_upgrade
-WHERE "Next" = '4+IYUpGa6LzVwf96t5kAbw=='
+WHERE "Next" = 'lmOcQH92JESekMSAzSYleQ=='
 LIMIT 1
 ))
 THEN
@@ -412,6 +412,7 @@ SELECT
     (
       SELECT "ApplicationOrder" FROM xmigra.applied
       ORDER BY "ApplicationOrder" DESC
+      LIMIT 1
     ),
     0
   ),
@@ -437,16 +438,16 @@ RAISE NOTICE '    done';
 END;
 $$ LANGUAGE plpgsql;
 
-SELECT xmigra_62b925090d8fb362c2f40545b3500d5e();
-DROP FUNCTION xmigra_62b925090d8fb362c2f40545b3500d5e();
+SELECT xmigra_383ae4c18a35e7c13c31a7592d76a185();
+DROP FUNCTION xmigra_383ae4c18a35e7c13c31a7592d76a185();
 
-CREATE OR REPLACE FUNCTION xmigra_5a0b251751c96fd90a0a802900123181() RETURNS VOID AS $$
+CREATE OR REPLACE FUNCTION xmigra_be9dc056bcbebc84fe6f7725fde3e37e() RETURNS VOID AS $$
 BEGIN
 RAISE NOTICE 'Checking for production status:';
 
 IF EXISTS(
   SELECT * FROM temp$xmigra_migrations
-  WHERE "MigrationID" = 'zY609VCdISMgyOE3e8UBhA=='
+  WHERE "MigrationID" = '9YA+iJpNEWwUfIKodENlMA=='
   AND "Install"
 ) THEN
   CREATE TABLE xmigra.development (
@@ -466,8 +467,8 @@ RAISE NOTICE '    done';
 END;
 $$ LANGUAGE plpgsql;
 
-SELECT xmigra_5a0b251751c96fd90a0a802900123181();
-DROP FUNCTION xmigra_5a0b251751c96fd90a0a802900123181();
+SELECT xmigra_be9dc056bcbebc84fe6f7725fde3e37e();
+DROP FUNCTION xmigra_be9dc056bcbebc84fe6f7725fde3e37e();
 
 CREATE OR REPLACE FUNCTION xmigra_2c9a7f54f197f88d3e57e57a6720d224() RETURNS VOID AS $$
 DECLARE
@@ -524,14 +525,14 @@ $$ LANGUAGE plpgsql;
 SELECT xmigra_049d62a2ab5a9f90467b6ba4cc951762();
 DROP FUNCTION xmigra_049d62a2ab5a9f90467b6ba4cc951762();
 
-CREATE OR REPLACE FUNCTION xmigra_e905f096177ce43b9f451e443cc3a53d() RETURNS VOID AS $$
+CREATE OR REPLACE FUNCTION xmigra_8c5b7fcd256e1f9f6639d14e157d38fb() RETURNS VOID AS $$
 DECLARE
 UpgradeCommands text;
 CompletedMigration RECORD;
 BEGIN
 IF (EXISTS (
 SELECT * FROM xmigra.branch_upgrade
-WHERE "Next" = '4+IYUpGa6LzVwf96t5kAbw=='
+WHERE "Next" = 'lmOcQH92JESekMSAzSYleQ=='
 LIMIT 1
 ))
 THEN
@@ -540,7 +541,7 @@ THEN
   FOR UpgradeCommands IN
   SELECT bu."UpgradeSql"
   FROM xmigra.branch_upgrade bu
-  WHERE bu."Next" = '4+IYUpGa6LzVwf96t5kAbw=='
+  WHERE bu."Next" = 'lmOcQH92JESekMSAzSYleQ=='
   ORDER BY bu."ApplicationOrder" ASC
   LOOP
     EXECUTE UpgradeCommads;
@@ -549,7 +550,7 @@ THEN
   SELECT "CompletesMigration" AS applied, "Current" AS old_branch
   INTO CompletedMigration
   FROM xmigra.branch_upgrade
-  WHERE "Next" = '4+IYUpGa6LzVwf96t5kAbw==';
+  WHERE "Next" = 'lmOcQH92JESekMSAzSYleQ==';
   
   DELETE FROM xmigra.applied WHERE "MigrationID" = CompletedMigration.applied;
   
@@ -565,36 +566,37 @@ DELETE FROM xmigra.branch_upgrade;
 END;
 $$ LANGUAGE plpgsql;
 
-SELECT xmigra_e905f096177ce43b9f451e443cc3a53d();
-DROP FUNCTION xmigra_e905f096177ce43b9f451e443cc3a53d();
+SELECT xmigra_8c5b7fcd256e1f9f6639d14e157d38fb();
+DROP FUNCTION xmigra_8c5b7fcd256e1f9f6639d14e157d38fb();
 
-INSERT INTO xmigra.branch_upgrade ("Current") VALUES ('4+IYUpGa6LzVwf96t5kAbw==');
+INSERT INTO xmigra.branch_upgrade ("Current") VALUES ('lmOcQH92JESekMSAzSYleQ==');
 
-CREATE OR REPLACE FUNCTION xmigra_cd481ca3682de1496c62c7e0c508f718() RETURNS VOID AS $$
+CREATE OR REPLACE FUNCTION xmigra_ca7b7e11fbd2f99972d735f9ddd436f5() RETURNS VOID AS $$
 BEGIN
 IF EXISTS (
   SELECT * FROM temp$xmigra_migrations
-  WHERE "MigrationID" = 'zY609VCdISMgyOE3e8UBhA=='
+  WHERE "MigrationID" = '9YA+iJpNEWwUfIKodENlMA=='
   AND "Install"
 ) THEN
-  RAISE NOTICE 'Applying "2016-01-03 create_contacts_table.yaml":';
+  RAISE NOTICE 'Applying "2019-08-06 create_contacts_table.yaml":';
   
-  EXECUTE 'CREATE TABLE contacts (
-id SERIAL PRIMARY KEY,
-first_name VARCHAR(50),
-last_name VARCHAR(50),
-street VARCHAR(80),
-street2 VARCHAR(50),
-city VARCHAR(50),
-state VARCHAR(10),
-country VARCHAR(25) DEFAULT ''USA'',
-postal_code VARCHAR(15),
-company VARCHAR(80)
+  EXECUTE
+'CREATE TABLE contacts (
+  id SERIAL PRIMARY KEY,
+  first_name VARCHAR(50),
+  last_name VARCHAR(50),
+  street VARCHAR(80),
+  street2 VARCHAR(50),
+  city VARCHAR(50),
+  state VARCHAR(10),
+  country VARCHAR(25) DEFAULT ''USA'',
+  postal_code VARCHAR(15),
+  company VARCHAR(80)
 );
 ';
   
   INSERT INTO xmigra.applied ("MigrationID", "Description")
-  VALUES ('zY609VCdISMgyOE3e8UBhA==', 'Add contacts table');
+  VALUES ('9YA+iJpNEWwUfIKodENlMA==', 'Add contacts table');
   
   RAISE NOTICE '    done';
 END IF;
@@ -602,15 +604,15 @@ END IF;
 END;
 $$ LANGUAGE plpgsql;
 
-SELECT xmigra_cd481ca3682de1496c62c7e0c508f718();
-DROP FUNCTION xmigra_cd481ca3682de1496c62c7e0c508f718();
+SELECT xmigra_ca7b7e11fbd2f99972d735f9ddd436f5();
+DROP FUNCTION xmigra_ca7b7e11fbd2f99972d735f9ddd436f5();
 
 COMMIT;
 ```
 
 The first part of the output is the [[script prefix given during setup|Tutorial: Setup]].  Following that is a warning comment because we generated the upgrade script in _development_ mode (the default) instead of [[production mode|Tutorial: Production Upgrades (the Master Branch or Production Pattern)]].  Next comes a lot of set up, including the `f_raise`, `f_alert`, and `f_resolvename` functions used by some XMigra internals (PostgreSQL only) and the XMigra schema (`xmigra`) and tracking tables (`xmigra.applied`, `xmigra.previous_states`, `xmigra.access_objects`, `xmigra.indexes`, and `xmigra.branch_upgrade`) and the `xmigra.last_applied_migrations` view.
 
-Finally, we get to the SQL provided in our migration starting with `CREATE OR REPLACE FUNCTION xmigra_cd481ca3682de1496c62c7e0c508f718()` -- a function used solely for this upgrade operation.  Why does XMigra write the upgrade in a function?  This technique is used for a PostgreSQL database because pgSQL does not have the conditional execution constructs needed to execute the migration _only if it has not yet been applied_.  This conditional execution is what gives XMigra upgrade scripts the property of idempotency -- the database will be in the same state if you run the script once or a hundred times.
+Finally, we get to the SQL provided in our migration starting with `CREATE OR REPLACE FUNCTION xmigra_ca7b7e11fbd2f99972d735f9ddd436f5()` -- a function used solely for this upgrade operation.  Why does XMigra write the upgrade in a function?  This technique is used for a PostgreSQL database because pgSQL does not have the conditional execution constructs needed to execute the migration _only if it has not yet been applied_.  This conditional execution is what gives XMigra upgrade scripts the property of idempotency -- the database will be in the same state if you run the script once or a hundred times.
 
 ## Moving On
 

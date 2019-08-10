@@ -25,9 +25,9 @@ work back to the mainline.
 and set the contents to:
 
 ```yaml
-# structure/2016-02-22 create_security_roles.yaml
+# structure/2019-08-07 create_security_roles.yaml
 ---
-starting from: 2016-02-13 orders-ZYBZ4UGLGDJH.decl
+starting from: 2019-08-07 orders-VKBY6Q764SLE.decl
 sql: |
   CREATE ROLE clerk;
   CREATE ROLE manager;
@@ -47,7 +47,7 @@ XMigra tracks the permissions it grants in the `permissions.yaml` file in the sa
 
 ```yaml
 # permissions.yaml
-SCHEMA public:
+ALL TABLES IN SCHEMA public:
   clerk: SELECT
   manager: [INSERT, SELECT, UPDATE, DELETE]
 ```
@@ -184,31 +184,31 @@ DROP FUNCTION xmigra_62be95f1993d3352fa07c6d8d7439769();
 
 -- ---------------------- GRANTING PERMISSIONS ----------------------- --
 
-CREATE OR REPLACE FUNCTION xmigra_b24b581aa0610321f8cbdb182b2175ef() RETURNS VOID AS $$
+CREATE OR REPLACE FUNCTION xmigra_bc81e3091aebe561e2c4a591213cae20() RETURNS VOID AS $$
 BEGIN
-RAISE NOTICE 'Granting SELECT on SCHEMA public to clerk:';
-GRANT SELECT ON SCHEMA public TO clerk;
-    PERFORM xmigra.ip_prepare_revoke('SELECT', 'SCHEMA public', 'clerk');
+RAISE NOTICE 'Granting SELECT on ALL TABLES IN SCHEMA public to clerk:';
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO clerk;
+    PERFORM xmigra.ip_prepare_revoke('SELECT', 'ALL TABLES IN SCHEMA public', 'clerk');
 RAISE NOTICE '    done';
 
 END;
 $$ LANGUAGE plpgsql;
 
-SELECT xmigra_b24b581aa0610321f8cbdb182b2175ef();
-DROP FUNCTION xmigra_b24b581aa0610321f8cbdb182b2175ef();
+SELECT xmigra_bc81e3091aebe561e2c4a591213cae20();
+DROP FUNCTION xmigra_bc81e3091aebe561e2c4a591213cae20();
 
-CREATE OR REPLACE FUNCTION xmigra_fa7eafb95541865719e4683e33981fa9() RETURNS VOID AS $$
+CREATE OR REPLACE FUNCTION xmigra_e225ac0af4d4c48219a6689ec63d8a88() RETURNS VOID AS $$
 BEGIN
-RAISE NOTICE 'Granting INSERT, SELECT, UPDATE, DELETE on SCHEMA public to manager:';
-GRANT INSERT, SELECT, UPDATE, DELETE ON SCHEMA public TO manager;
-    PERFORM xmigra.ip_prepare_revoke('INSERT, SELECT, UPDATE, DELETE', 'SCHEMA public', 'manager');
+RAISE NOTICE 'Granting INSERT, SELECT, UPDATE, DELETE on ALL TABLES IN SCHEMA public to manager:';
+GRANT INSERT, SELECT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO manager;
+    PERFORM xmigra.ip_prepare_revoke('INSERT, SELECT, UPDATE, DELETE', 'ALL TABLES IN SCHEMA public', 'manager');
 RAISE NOTICE '    done';
 
 END;
 $$ LANGUAGE plpgsql;
 
-SELECT xmigra_fa7eafb95541865719e4683e33981fa9();
-DROP FUNCTION xmigra_fa7eafb95541865719e4683e33981fa9();
+SELECT xmigra_e225ac0af4d4c48219a6689ec63d8a88();
+DROP FUNCTION xmigra_e225ac0af4d4c48219a6689ec63d8a88();
 
 COMMIT;
 ```
@@ -233,9 +233,11 @@ As noted earlier, access artifacts are destroyed and recreated in each upgrade, 
 
 ## Subtleties
 
-When permissions are granted, the object on which they are granted is specified in SQL syntax (possibly with YAML escaping) in the `permissions.yaml` file.  In our example, we assigned permissions on `SCHEMA public`, which is PostgreSQL syntax for the schema object named **public**.  A similar object in Microsoft SQL Server would be `SCHEMA::dbo`, which happens to be valid YAML.  Use YAML escaping (probably single or double quotes) as necessary if YAML special characters (like square brackets, double quotes, or a space after a colon) are necessary in the object name.
+When permissions are granted, the object on which they are granted is specified in SQL syntax (possibly with YAML escaping) in the `permissions.yaml` file.  In our example, we assigned permissions on `ALL TABLES IN SCHEMA public` which, in PostgreSQL, is pretty self explanatory: all the tables in schema **public**.  A similar object in Microsoft SQL Server would be `SCHEMA::dbo`, which happens to be valid YAML.  Use YAML escaping (probably single or double quotes) as necessary if YAML special characters (like square brackets, double quotes, or a space after a colon) are necessary in the object name.
 
 Another subtlety of permission granting is that XMigra stores a database-internal reference to the subject of the `GRANT` for future `REVOKE`s.  If the subject is renamed, XMigra will still revoke the permission, using the new name, when the next XMigra permission script is run.  If the grantee is deleted/dropped, XMigra will not attempt to revoke the permission when the next script is run.
+
+Finally, it is important to note that permissions are applied after all migrations and access artifact manipulations occur, so that all the new objects are available.  This is particularly important in PostgreSQL, since `ALL TABLES IN SCHEMA x` only applies to tables and views that exist at the time of the statement; XMigra does not currently support `ALTER DEFAULT PRIVILEGES` through the `permissions.yaml` mechanism.
 
 ## Moving On
 

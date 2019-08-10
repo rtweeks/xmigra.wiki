@@ -22,10 +22,10 @@ Let's say we find a frequent need to look up all contacts at one company and we 
 $ cp access/contact_fullnames.yaml access/company_contacts.yaml
 $ git add access/company_contacts.yaml
 $ git commit -m "Copy contact_fullnames view as company_contacts"
-$ patch -p1 <<END_OF_PATCH
---- a/access/company_contacts.yaml
-+++ b/access/company_contacts.yaml
-@@ -4,11 +4,10 @@
+$ patch -p2 <<END_OF_PATCH
+--- a/database/access/company_contacts.yaml
++++ b/database/access/company_contacts.yaml
+@@ -4,12 +4,10 @@ sql: |
    CREATE VIEW [{filename}]
    AS SELECT
      id,
@@ -34,9 +34,10 @@ $ patch -p1 <<END_OF_PATCH
      company,
 -    phone,
 -    email,
-     COALESCE(first_name + ' ', '') + last_name as full_name,
--    COALESCE(last_name + first_name, last_name, company) as sort_key
+     COALESCE(first_name || ' ', '') || last_name as full_name,
+-    COALESCE(last_name || first_name, last_name, company) as sort_key
 -  FROM contacts;
+-
 +    phone
 +  FROM contacts
 +  WHERE company IS NOT NULL
@@ -51,10 +52,10 @@ or (if you use Subversion)
 
 ```console
 $ svn cp access/contact_fullnames.yaml access/company_contacts.yaml
-$ patch -p1 <<END_OF_PATCH
---- a/access/company_contacts.yaml
-+++ b/access/company_contacts.yaml
-@@ -4,11 +4,10 @@
+$ patch -p2 <<END_OF_PATCH
+--- a/database/access/company_contacts.yaml
++++ b/database/access/company_contacts.yaml
+@@ -4,12 +4,10 @@ sql: |
    CREATE VIEW [{filename}]
    AS SELECT
      id,
@@ -63,9 +64,10 @@ $ patch -p1 <<END_OF_PATCH
      company,
 -    phone,
 -    email,
-     COALESCE(first_name + ' ', '') + last_name as full_name,
--    COALESCE(last_name + first_name, last_name, company) as sort_key
+     COALESCE(first_name || ' ', '') || last_name as full_name,
+-    COALESCE(last_name || first_name, last_name, company) as sort_key
 -  FROM contacts;
+-
 +    phone
 +  FROM contacts
 +  WHERE company IS NOT NULL
