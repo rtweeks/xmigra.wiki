@@ -742,7 +742,7 @@ index 0000000..0499a7d
 +      order_id: id
 ```
 
-From this, Rachel and her team can see that version 2.1 requires a new table: `placed_orders`. It not only gives the SQL needed for the upgrade (although that will not necessarily be so for every case), it also gives the expected structure because Michael's team was good about keeping the declarative structure correct. This is how the table creation SQL in `structure/branch-upgrade.yaml` was obtained. If the history of `placed_orders` were more complicated, the [[`xmigra history` command|Tutorial: Reviewing Structural Change History]] could be helpful, though it might suggest a Byzantine sequence of SQL commands to create the proper table. Here's how that command looks in this case:
+From this, Rachel and her team can see that version 2.1 requires a new table: `placed_orders`. It not only gives the SQL needed for the upgrade (although that will not necessarily be so for every case), it also gives the expected structure because Michael's team was good about keeping the declarative structure correct. This is how the table creation SQL in `structure/branch-upgrade.yaml` was obtained. If the history of `placed_orders` were more complicated, the [[history command|Tutorial: Reviewing Structural Change History]] could be helpful, though it might suggest a Byzantine sequence of SQL commands to create the proper table. Here's how that command looks in this case:
 
 ```console
 $ git checkout v2.1
