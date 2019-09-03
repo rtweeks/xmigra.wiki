@@ -467,7 +467,7 @@ index e2ac2b4,df9b62c..0000000
 $ git checkout --ours -- .gitattributes && git add .gitattributes
 ```
 
-And of course, with `structure/head.yaml` being conflicted, they want to do an [[`xmigra unbranch`|Tutorial: Changes in the "structure" Directory (Branched)]]:
+And of course, with `structure/head.yaml` being conflicted, they want to do an [[unbranch operation|Tutorial: Changes in the "structure" Directory (Branched)]]:
 
 ```console
 $ xmigra unbranch
